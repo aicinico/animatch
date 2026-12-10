@@ -56,6 +56,7 @@ function RegisterPage() {
     return (
       <main className="mx-auto max-w-sm p-4">
         <h1 className="mb-6 text-2xl font-semibold">Compte créé</h1>
+        <p className="mb-2">Un e-mail de confirmation vous a été envoyé.</p>
         <p>
           Vous pouvez maintenant{' '}
           <Link to="/connexion" className="underline">

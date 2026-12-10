@@ -7,6 +7,7 @@ import { apiFetch, logout } from '@/lib/auth';
 type CurrentUser = {
   email: string;
   role: string;
+  emailVerified: boolean;
 };
 
 // Role names shown to the user
@@ -38,6 +39,13 @@ function HomePage() {
 
   return (
     <main className="p-4">
+      {currentUser && !currentUser.emailVerified && (
+        <p role="status" className="mb-4 rounded-md border p-3">
+          Confirmez votre adresse e-mail : cliquez sur le lien que nous vous
+          avons envoyé.
+        </p>
+      )}
+
       <h1>Animatch</h1>
       <p>Adoptez un chat ou un chien près de chez vous.</p>
 
