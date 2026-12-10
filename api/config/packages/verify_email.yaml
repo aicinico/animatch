@@ -1,0 +1,4 @@
+symfonycasts_verify_email:
+    # Signs only the path and query of the link, not the site address:
+    # the link reaches the API through the web app, whose address differs
+    sign_without_host: true
