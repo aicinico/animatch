@@ -32,7 +32,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private UserRole $role;
 
     #[ORM\Column]
-    private bool $isVerified = false;
+    private bool $emailVerified = false;
 
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
@@ -89,14 +89,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function isVerified(): bool
+    public function isEmailVerified(): bool
     {
-        return $this->isVerified;
+        return $this->emailVerified;
     }
 
-    public function setIsVerified(bool $isVerified): static
+    public function setEmailVerified(bool $emailVerified): static
     {
-        $this->isVerified = $isVerified;
+        $this->emailVerified = $emailVerified;
 
         return $this;
     }

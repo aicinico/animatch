@@ -234,5 +234,8 @@
         "files": [
             "config/packages/validator.yaml"
         ]
+    },
+    "symfonycasts/verify-email-bundle": {
+        "version": "v1.19.0"
     }
 }

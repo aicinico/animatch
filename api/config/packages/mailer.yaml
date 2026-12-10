@@ -1,3 +1,5 @@
 framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'
+        headers:
+            From: 'Animatch <no-reply@animatch.local>'

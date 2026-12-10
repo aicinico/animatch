@@ -122,7 +122,14 @@ nécessite pas d'accord préalable.
       le jeton de rafraîchissement (`POST /api/token/invalidate`)
     - Reporté aux étapes 2 et 3 : Voters (règles fines par objet, quand
       refuges et animaux existeront)
-  - [ ] PR 1.4 : vérification de l'e-mail
+  - [x] PR 1.4 : vérification de l'e-mail
+    - [x] API : VerifyEmailBundle, lien signé valable une heure, envoyé à
+      l'inscription (Mailpit en développement), route publique
+      `POST /api/verify-email` ; colonne renommée `email_verified`
+    - [x] `GET /api/me` renvoie aussi `emailVerified`
+    - [x] Interface : page `/verifier-email`, bandeau « Confirmez votre
+      adresse e-mail » sur l'accueil ; connexion autorisée sans vérification
+    - Reporté : bouton « Renvoyer l'e-mail » (lien expiré)
   - [ ] PR 1.5 : mot de passe oublié
 - [ ] Étapes 2 à 10 : voir `docs/architecture.md` §13
 
@@ -140,3 +147,7 @@ Tenir cette section à jour à la fin de chaque pull request.
   publiques accessibles), `/api/me` (401 sans jeton ou avec un faux jeton,
   jamais le mot de passe), un seul rafraîchissement pour deux requêtes
   simultanées, déconnexion (jeton de rafraîchissement annulé puis refusé)
+- PR 1.4 : e-mail envoyé à l'inscription (lu dans Mailpit), vrai lien → 204
+  et compte vérifié, lien trafiqué ou expiré → 400, compte inconnu → même
+  réponse qu'un lien trafiqué, `emailVerified` dans `/api/me`, bandeau
+  affiché puis disparu après le clic

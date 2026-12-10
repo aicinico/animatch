@@ -31,6 +31,10 @@ final class CurrentUserProvider implements ProviderInterface
             throw new \LogicException('GET /api/me requires a logged-in user.');
         }
 
-        return new CurrentUser($user->getEmail(), $user->getRole()->value);
+        return new CurrentUser(
+            $user->getEmail(),
+            $user->getRole()->value,
+            $user->isEmailVerified(),
+        );
     }
 }
