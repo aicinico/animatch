@@ -49,7 +49,7 @@ final class EmailVerificationProcessor implements ProcessorInterface
             throw new BadRequestHttpException($e->getReason());
         }
 
-        $user->setIsVerified(true);
+        $user->setEmailVerified(true);
         $this->entityManager->flush(); // saves the change in the database
     }
 }

@@ -25,6 +25,7 @@ final class CurrentUser
     public function __construct(
         public readonly string $email,
         public readonly string $role,
+        public readonly bool $emailVerified,
     ) {
     }
 }
