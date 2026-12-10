@@ -10,6 +10,7 @@ use ApiPlatform\Validator\Exception\ValidationException;
 use App\ApiResource\AdopterRegistration;
 use App\Entity\User;
 use App\Entity\UserRole;
+use App\Mailer\EmailVerificationMailer;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -25,6 +26,7 @@ final class AdopterRegistrationProcessor implements ProcessorInterface
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly ValidatorInterface $validator,
         private readonly EntityManagerInterface $entityManager,
+        private readonly EmailVerificationMailer $emailVerificationMailer,
     ) {
     }
 
@@ -44,5 +46,6 @@ final class AdopterRegistrationProcessor implements ProcessorInterface
 
         $this->entityManager->persist($user);
         $this->entityManager->flush();
+        $this->emailVerificationMailer->send($user); // the account needs its id first
     }
 }
