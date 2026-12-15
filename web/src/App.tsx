@@ -1,7 +1,9 @@
 import { Route, Routes } from 'react-router';
+import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
 import HomePage from '@/pages/HomePage';
 import LoginPage from '@/pages/LoginPage';
 import RegisterPage from '@/pages/RegisterPage';
+import ResetPasswordPage from '@/pages/ResetPasswordPage';
 import VerifyEmailPage from '@/pages/VerifyEmailPage';
 
 function App() {
@@ -11,6 +13,8 @@ function App() {
       <Route path="/inscription" element={<RegisterPage />} />
       <Route path="/connexion" element={<LoginPage />} />
       <Route path="/verifier-email" element={<VerifyEmailPage />} />
+      <Route path="/mot-de-passe-oublie" element={<ForgotPasswordPage />} />
+      <Route path="/nouveau-mot-de-passe" element={<ResetPasswordPage />} />
     </Routes>
   );
 }

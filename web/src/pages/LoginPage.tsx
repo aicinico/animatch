@@ -67,6 +67,9 @@ function LoginPage() {
             autoComplete="current-password"
             {...register('password')}
           />
+          <Link to="/mot-de-passe-oublie" className="text-sm underline">
+            Mot de passe oublié ?
+          </Link>
         </div>
 
         {errors.root && (

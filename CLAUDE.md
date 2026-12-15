@@ -89,7 +89,7 @@ nécessite pas d'accord préalable.
   - [x] PR 0.5b : Collection Bruno
   - [x] PR 0.5c : Playwright (tests d'API et de l'interface)
   - [x] PR 0.6 : Intégration continue (GitHub Actions)
-- [ ] Étape 1 — Comptes
+- [x] Étape 1 — Comptes
   - [x] PR 1.1 : inscription et connexion (#10)
     - [x] Entité `User` (rôle unique via l'enum `UserRole`) et sa migration
     - [x] Inscription adoptant : `POST /api/register/adopter` (rôle imposé
@@ -130,7 +130,14 @@ nécessite pas d'accord préalable.
     - [x] Interface : page `/verifier-email`, bandeau « Confirmez votre
       adresse e-mail » sur l'accueil ; connexion autorisée sans vérification
     - Reporté : bouton « Renvoyer l'e-mail » (lien expiré)
-  - [ ] PR 1.5 : mot de passe oublié
+  - [x] PR 1.5 : mot de passe oublié
+    - [x] API : ResetPasswordBundle, `POST /api/forgot-password` (toujours
+      204, une demande par heure) et `POST /api/reset-password` (lien
+      valable une heure, à usage unique, déconnecte tous les appareils)
+    - [x] Interface : lien « Mot de passe oublié ? », pages
+      `/mot-de-passe-oublie` et `/nouveau-mot-de-passe`
+    - Reporté : envoi des e-mails en différé (Messenger), pour que le temps
+      de réponse ne trahisse pas l'existence d'un compte
 - [ ] Étapes 2 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request.
@@ -151,3 +158,8 @@ Tenir cette section à jour à la fin de chaque pull request.
   et compte vérifié, lien trafiqué ou expiré → 400, compte inconnu → même
   réponse qu'un lien trafiqué, `emailVerified` dans `/api/me`, bandeau
   affiché puis disparu après le clic
+- PR 1.5 : même réponse 204 pour un e-mail connu ou inconnu, e-mail reçu
+  (Mailpit) avec un lien vers `/nouveau-mot-de-passe`, une seule demande
+  par heure, vrai code → mot de passe changé, code faux, expiré ou réutilisé
+  → 400, mot de passe trop court → 422, jetons de rafraîchissement annulés
+  après le changement, parcours complet dans l'interface
