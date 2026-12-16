@@ -62,6 +62,16 @@ final class ShelterRegistration
     #[Assert\Length(max: 255)]
     public string $city = '';
 
+    // GPS point of the address, given by the IGN suggestion picked on screen.
+    // Bounds: mainland France and Corsica.
+    #[Assert\NotNull(message: 'Choisissez votre adresse dans la liste proposée.')]
+    #[Assert\Range(min: 41, max: 51.5, notInRangeMessage: 'Cette adresse n\'est pas en France métropolitaine.')]
+    public ?float $latitude = null;
+
+    #[Assert\NotNull(message: 'Choisissez votre adresse dans la liste proposée.')]
+    #[Assert\Range(min: -5.5, max: 10, notInRangeMessage: 'Cette adresse n\'est pas en France métropolitaine.')]
+    public ?float $longitude = null;
+
     // French number: 10 digits starting with 0
     #[Assert\NotBlank]
     #[Assert\Regex(
