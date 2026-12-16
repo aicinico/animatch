@@ -45,6 +45,9 @@ final class ShelterRegistrationProcessor implements ProcessorInterface
 
         $user->setPassword($this->passwordHasher->hashPassword($user, $data->password));
 
+        // Never null here: checked by NotNull before process() is called
+        assert(null !== $data->latitude && null !== $data->longitude);
+
         // Status is PENDING by default (see Advertiser)
         $advertiser = new Advertiser();
         $advertiser->setUser($user)
@@ -54,7 +57,8 @@ final class ShelterRegistrationProcessor implements ProcessorInterface
             ->setPostalCode($data->postalCode)
             ->setCity($data->city)
             ->setPhone($data->phone)
-            ->setDescription($data->description);
+            ->setDescription($data->description)
+            ->setLocation($data->latitude, $data->longitude);
 
         $this->entityManager->persist($user);
         $this->entityManager->persist($advertiser);

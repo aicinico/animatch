@@ -49,6 +49,11 @@ class Advertiser
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $description = null;
 
+    // Point on Earth (WGS 84, the GPS system), used for distance searches.
+    // Stored as text: "SRID=4326;POINT(longitude latitude)"
+    #[ORM\Column(type: 'geography', options: ['geometry_type' => 'POINT', 'srid' => 4326])]
+    private string $location;
+
     #[ORM\Column(enumType: AdvertiserStatus::class)]
     private AdvertiserStatus $status = AdvertiserStatus::Pending;
 
@@ -165,6 +170,19 @@ class Advertiser
     public function setDescription(?string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    public function getLocation(): string
+    {
+        return $this->location;
+    }
+
+    public function setLocation(float $latitude, float $longitude): static
+    {
+        // PostGIS expects longitude first (x), then latitude (y)
+        $this->location = sprintf('SRID=4326;POINT(%F %F)', $longitude, $latitude);
 
         return $this;
     }
