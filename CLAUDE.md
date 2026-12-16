@@ -139,7 +139,7 @@ nécessite pas d'accord préalable.
     - Reporté : envoi des e-mails en différé (Messenger), pour que le temps
       de réponse ne trahisse pas l'existence d'un compte
 - [ ] Étape 2 — Refuges et admin
-  - [ ] PR 2.1 : inscription d'un refuge
+  - [x] PR 2.1 : inscription d'un refuge (#15)
     - [x] Entité `Advertiser` (type `SHELTER`, statut `PENDING` /
       `VALIDATED` / `REJECTED`, motif de refus), liée 1:1 au compte
     - [x] `POST /api/register/shelter` : crée le compte (`ROLE_SHELTER`)
@@ -149,7 +149,16 @@ nécessite pas d'accord préalable.
       `/inscription`, composant `TextField`
     - Reporté : position GPS (PR 2.2), logo (étape 3), acceptation
       automatique (étape 6) ; e-mail de contact = celui du compte
-  - [ ] PR 2.2 : géocodage de l'adresse (Géoplateforme de l'IGN)
+  - [ ] PR 2.2 : géocodage de l'adresse
+    - [x] Colonne `location` (point PostGIS, jsor/doctrine-postgis),
+      extension PostGIS activée par la migration (base de test)
+    - [x] Latitude et longitude obligatoires à l'inscription, limitées à
+      la France métropolitaine et à la Corse
+    - [x] Interface : suggestions d'adresses de la Géoplateforme de l'IGN
+      (appelée depuis le navigateur), le clic remplit l'adresse et garde
+      le point ; le point est oublié si l'adresse est retouchée
+    - Reporté : navigation au clavier dans la liste (Combobox, étape 10),
+      index spatial (étape 5), outre-mer
   - [ ] PR 2.3 : espace admin (validation, refus avec motif)
 - [ ] Étapes 3 à 10 : voir `docs/architecture.md` §13
 
@@ -182,3 +191,8 @@ Tenir cette section à jour à la fin de chaque pull request.
   message, e-mail déjà utilisé → 422 et aucune fiche créée, champs du
   refuge non envoyés par une inscription adoptant, bascule adoptant /
   refuge dans l'interface
+- PR 2.2 : inscription refuge sans point → 422 sous le champ Adresse,
+  point hors de France (ou latitude et longitude inversées) → 422, point
+  enregistré dans le bon ordre (longitude d'abord), un seul appel à l'IGN
+  pendant la frappe, clic sur une suggestion → champs remplis, point
+  oublié si l'adresse est retouchée, IGN injoignable → pas de plantage
