@@ -138,7 +138,20 @@ nécessite pas d'accord préalable.
       `/mot-de-passe-oublie` et `/nouveau-mot-de-passe`
     - Reporté : envoi des e-mails en différé (Messenger), pour que le temps
       de réponse ne trahisse pas l'existence d'un compte
-- [ ] Étapes 2 à 10 : voir `docs/architecture.md` §13
+- [ ] Étape 2 — Refuges et admin
+  - [ ] PR 2.1 : inscription d'un refuge
+    - [x] Entité `Advertiser` (type `SHELTER`, statut `PENDING` /
+      `VALIDATED` / `REJECTED`, motif de refus), liée 1:1 au compte
+    - [x] `POST /api/register/shelter` : crée le compte (`ROLE_SHELTER`)
+      et la fiche en une seule fois, envoie l'e-mail de vérification ;
+      SIRET / RNA, code postal et téléphone vérifiés, sans espace
+    - [x] Interface : choix « adoptant / refuge » en haut de
+      `/inscription`, composant `TextField`
+    - Reporté : position GPS (PR 2.2), logo (étape 3), acceptation
+      automatique (étape 6) ; e-mail de contact = celui du compte
+  - [ ] PR 2.2 : géocodage de l'adresse (Géoplateforme de l'IGN)
+  - [ ] PR 2.3 : espace admin (validation, refus avec motif)
+- [ ] Étapes 3 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request.
 
@@ -163,3 +176,9 @@ Tenir cette section à jour à la fin de chaque pull request.
   par heure, vrai code → mot de passe changé, code faux, expiré ou réutilisé
   → 400, mot de passe trop court → 422, jetons de rafraîchissement annulés
   après le changement, parcours complet dans l'interface
+- PR 2.1 : inscription d'un refuge → compte `ROLE_SHELTER` et fiche
+  `PENDING` créés ensemble, rôle et statut envoyés par le client ignorés,
+  SIRET / RNA, code postal et téléphone mal formés → 422 avec le bon
+  message, e-mail déjà utilisé → 422 et aucune fiche créée, champs du
+  refuge non envoyés par une inscription adoptant, bascule adoptant /
+  refuge dans l'interface
