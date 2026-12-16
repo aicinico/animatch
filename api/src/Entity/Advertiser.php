@@ -1,0 +1,195 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use App\Repository\AdvertiserRepository;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Identity card of an advertiser (a shelter in the POC),
+ * linked to the account used to log in.
+ */
+#[ORM\Entity(repositoryClass: AdvertiserRepository::class)]
+class Advertiser
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    // The account used to log in. One account = one advertiser.
+    #[ORM\OneToOne]
+    #[ORM\JoinColumn(nullable: false, unique: true)]
+    private User $user;
+
+    #[ORM\Column(enumType: AdvertiserType::class)]
+    private AdvertiserType $type = AdvertiserType::Shelter;
+
+    #[ORM\Column(length: 255)]
+    private string $name;
+
+    // SIRET (14 digits) or RNA ("W" + 9 digits)
+    #[ORM\Column(length: 14)]
+    private string $legalId;
+
+    #[ORM\Column(length: 255)]
+    private string $street;
+
+    #[ORM\Column(length: 5)]
+    private string $postalCode;
+
+    #[ORM\Column(length: 255)]
+    private string $city;
+
+    #[ORM\Column(length: 20)]
+    private string $phone;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(enumType: AdvertiserStatus::class)]
+    private AdvertiserStatus $status = AdvertiserStatus::Pending;
+
+    // Only filled when the administrator rejects the registration
+    #[ORM\Column(type: 'text', nullable: true)]
+    private ?string $rejectionReason = null;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getUser(): User
+    {
+        return $this->user;
+    }
+
+    public function setUser(User $user): static
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getType(): AdvertiserType
+    {
+        return $this->type;
+    }
+
+    public function setType(AdvertiserType $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getLegalId(): string
+    {
+        return $this->legalId;
+    }
+
+    public function setLegalId(string $legalId): static
+    {
+        $this->legalId = $legalId;
+
+        return $this;
+    }
+
+    public function getStreet(): string
+    {
+        return $this->street;
+    }
+
+    public function setStreet(string $street): static
+    {
+        $this->street = $street;
+
+        return $this;
+    }
+
+    public function getPostalCode(): string
+    {
+        return $this->postalCode;
+    }
+
+    public function setPostalCode(string $postalCode): static
+    {
+        $this->postalCode = $postalCode;
+
+        return $this;
+    }
+
+    public function getCity(): string
+    {
+        return $this->city;
+    }
+
+    public function setCity(string $city): static
+    {
+        $this->city = $city;
+
+        return $this;
+    }
+
+    public function getPhone(): string
+    {
+        return $this->phone;
+    }
+
+    public function setPhone(string $phone): static
+    {
+        $this->phone = $phone;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getStatus(): AdvertiserStatus
+    {
+        return $this->status;
+    }
+
+    public function setStatus(AdvertiserStatus $status): static
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    public function getRejectionReason(): ?string
+    {
+        return $this->rejectionReason;
+    }
+
+    public function setRejectionReason(?string $rejectionReason): static
+    {
+        $this->rejectionReason = $rejectionReason;
+
+        return $this;
+    }
+}
