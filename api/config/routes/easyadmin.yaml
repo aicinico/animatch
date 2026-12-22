@@ -1,0 +1,6 @@
+easyadmin:
+    resource: .
+    type: easyadmin.routes
+    # Admin pages in French, without changing the language of the API
+    defaults:
+        _locale: fr
