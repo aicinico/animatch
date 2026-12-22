@@ -149,7 +149,7 @@ nécessite pas d'accord préalable.
       `/inscription`, composant `TextField`
     - Reporté : position GPS (PR 2.2), logo (étape 3), acceptation
       automatique (étape 6) ; e-mail de contact = celui du compte
-  - [ ] PR 2.2 : géocodage de l'adresse
+  - [x] PR 2.2 : géocodage de l'adresse (#16)
     - [x] Colonne `location` (point PostGIS, jsor/doctrine-postgis),
       extension PostGIS activée par la migration (base de test)
     - [x] Latitude et longitude obligatoires à l'inscription, limitées à
@@ -159,7 +159,15 @@ nécessite pas d'accord préalable.
       le point ; le point est oublié si l'adresse est retouchée
     - Reporté : navigation au clavier dans la liste (Combobox, étape 10),
       index spatial (étape 5), outre-mer
-  - [ ] PR 2.3 : espace admin (validation, refus avec motif)
+  - [x] PR 2.3 : espace admin (validation, refus avec motif)
+    - [x] EasyAdmin sur `/admin` : liste des refuges, seuls le statut et le
+      motif de refus sont modifiables ; motif obligatoire en cas de refus
+    - [x] Connexion HTTP Basic réservée à `ROLE_ADMIN` ; compte créé avec
+      la commande `app:create-admin`
+    - [x] E-mail au refuge quand il est validé ou refusé
+    - Reporté : page de connexion, déconnexion et limite de tentatives
+      (avant une mise en ligne), correction de la fiche par le refuge et
+      nouvelle demande de validation
 - [ ] Étapes 3 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request.
@@ -196,3 +204,7 @@ Tenir cette section à jour à la fin de chaque pull request.
   enregistré dans le bon ordre (longitude d'abord), un seul appel à l'IGN
   pendant la frappe, clic sur une suggestion → champs remplis, point
   oublié si l'adresse est retouchée, IGN injoignable → pas de plantage
+- PR 2.3 : `/admin` sans connexion → 401, avec un compte refuge → 403,
+  refus sans motif → 422, un seul e-mail par changement de statut, motif
+  effacé si le refuge est finalement validé, création et suppression
+  bloquées, `app:create-admin` (mot de passe trop court, e-mail déjà pris)
