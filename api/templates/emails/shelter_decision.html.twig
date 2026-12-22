@@ -1,0 +1,6 @@
+{% if isValidated %}
+<p>Bonne nouvelle : votre refuge « {{ name }} » est validé sur Animatch !</p>
+{% else %}
+<p>L'inscription de votre refuge « {{ name }} » sur Animatch est refusée.</p>
+<p>Motif : {{ reason|nl2br }}</p>
+{% endif %}
