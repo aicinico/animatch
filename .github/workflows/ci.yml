@@ -27,6 +27,10 @@ jobs:
   api:
     name: API
     runs-on: ubuntu-24.04
+    env:
+      # Port 443 is sometimes busy on GitHub's machines, and this job does not need it
+      HTTPS_PORT: 8443
+      HTTP3_PORT: 8443
     defaults:
       run:
         working-directory: api
@@ -34,7 +38,13 @@ jobs:
       - uses: actions/checkout@v7
       # Also creates the JWT keys (see api/frankenphp/docker-entrypoint.sh)
       - name: Start the API
-        run: docker compose up --build --wait
+        run: |
+          docker compose up --build --wait && exit 0
+          # Random failures on GitHub's machines: show why, then try once more
+          docker compose logs php
+          sudo ss -tulpn | grep ':443 ' || true
+          sleep 10
+          docker compose up --wait
       - name: Check coding style
         run: docker compose exec -T php vendor/bin/php-cs-fixer fix --dry-run --diff
       - name: Static analysis
@@ -59,7 +69,13 @@ jobs:
       # Also creates the JWT keys (see api/frankenphp/docker-entrypoint.sh)
       - name: Start the API
         working-directory: api
-        run: docker compose up --build --wait
+        run: |
+          docker compose up --build --wait && exit 0
+          # Random failures on GitHub's machines: show why, then try once more
+          docker compose logs php
+          sudo ss -tulpn | grep ':443 ' || true
+          sleep 10
+          docker compose up --wait
       - name: Install the interface dependencies
         working-directory: web
         run: npm ci

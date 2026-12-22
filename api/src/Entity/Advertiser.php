@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Repository\AdvertiserRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Identity card of an advertiser (a shelter in the POC),
@@ -59,6 +60,10 @@ class Advertiser
 
     // Only filled when the administrator rejects the registration
     #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\Expression(
+        'this.getStatus().value !== "REJECTED" or value',
+        message: 'Indiquez le motif du refus.',
+    )]
     private ?string $rejectionReason = null;
 
     public function getId(): ?int

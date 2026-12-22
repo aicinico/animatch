@@ -28,6 +28,13 @@ security:
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
 
+        # Admin pages: the browser asks for the e-mail and password (HTTP Basic).
+        # Must stay before "api", which matches everything
+        admin:
+            pattern: ^/admin(/|$)
+            provider: app_user_provider
+            http_basic: ~
+
         # Reads the JWT on every other request (must stay after "login")
         api:
             pattern: ^/
@@ -52,6 +59,8 @@ security:
         # API documentation (Swagger) and the descriptions it links to
         - { path: '^/api/?$', roles: PUBLIC_ACCESS }
         - { path: '^/api/(docs|contexts|errors|validation_errors|\.well-known)(/|\.|$)', roles: PUBLIC_ACCESS }
+        # Admin area
+        - { path: '^/admin(/|$)', roles: ROLE_ADMIN }
         # Everything else is closed by default: a valid JWT is required
         - { path: '^/', roles: IS_AUTHENTICATED_FULLY }
 
