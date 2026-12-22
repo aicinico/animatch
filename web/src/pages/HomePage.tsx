@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import ShelterStatus from '@/components/ShelterStatus';
 import { Button } from '@/components/ui/button';
 import { apiFetch, logout } from '@/lib/auth';
 
@@ -45,6 +46,8 @@ function HomePage() {
           avons envoyé.
         </p>
       )}
+
+      {currentUser?.role === 'ROLE_SHELTER' && <ShelterStatus />}
 
       <h1>Animatch</h1>
       <p>Adoptez un chat ou un chien près de chez vous.</p>
