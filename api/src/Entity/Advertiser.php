@@ -192,6 +192,20 @@ class Advertiser
         return $this;
     }
 
+    /**
+     * Reads the point back: the reverse of setLocation().
+     *
+     * @return array{latitude: float, longitude: float}
+     */
+    public function getCoordinates(): array
+    {
+        if (1 !== preg_match('/POINT\(([-\d.]+) ([-\d.]+)\)/', $this->location, $matches)) {
+            throw new \LogicException('Unexpected location format: '.$this->location);
+        }
+
+        return ['latitude' => (float) $matches[2], 'longitude' => (float) $matches[1]];
+    }
+
     public function getStatus(): AdvertiserStatus
     {
         return $this->status;
