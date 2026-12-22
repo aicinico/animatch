@@ -27,6 +27,10 @@ jobs:
   api:
     name: API
     runs-on: ubuntu-24.04
+    env:
+      # Port 443 is sometimes busy on GitHub's machines, and this job does not need it
+      HTTPS_PORT: 8443
+      HTTP3_PORT: 8443
     defaults:
       run:
         working-directory: api
