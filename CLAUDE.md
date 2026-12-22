@@ -166,8 +166,13 @@ nécessite pas d'accord préalable.
       la commande `app:create-admin`
     - [x] E-mail au refuge quand il est validé ou refusé
     - Reporté : page de connexion, déconnexion et limite de tentatives
-      (avant une mise en ligne), correction de la fiche par le refuge et
-      nouvelle demande de validation
+      (avant une mise en ligne)
+  - [x] PR 2.4 : correction de la fiche après un refus
+    - [x] API : `GET /api/me/shelter` (fiche, statut, motif) et
+      `PUT /api/me/shelter` (refuge refusé uniquement, repasse en attente)
+    - [x] Interface : statut du refuge sur l'accueil, page `/mon-refuge`,
+      champs communs avec l'inscription (`ShelterFields`)
+    - Reporté : modification de la fiche par un refuge validé
 - [ ] Étapes 3 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request.
@@ -208,3 +213,7 @@ Tenir cette section à jour à la fin de chaque pull request.
   refus sans motif → 422, un seul e-mail par changement de statut, motif
   effacé si le refuge est finalement validé, création et suppression
   bloquées, `app:create-admin` (mot de passe trop court, e-mail déjà pris)
+- PR 2.4 : `/api/me/shelter` sans jeton → 401, compte adoptant → 404,
+  correction d'un refuge en attente ou validé → 409, statut et motif
+  envoyés par le client ignorés, fiche corrigée → de nouveau en attente et
+  motif effacé, adresse retouchée sans nouvelle suggestion → 422
