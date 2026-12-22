@@ -1,0 +1,8 @@
+# Teaches Doctrine to read and write PostGIS columns (geography, geometry).
+# See vendor/jsor/doctrine-postgis/docs/symfony.md
+services:
+    Jsor\Doctrine\PostGIS\Event\ORMSchemaEventListener:
+        tags: [{ name: doctrine.event_listener, event: postGenerateSchemaTable, connection: default }]
+
+    Jsor\Doctrine\PostGIS\Driver\Middleware:
+        tags: [doctrine.middleware]

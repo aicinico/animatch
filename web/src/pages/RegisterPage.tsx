@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
+import AddressField from '@/components/AddressField';
 import TextField from '@/components/TextField';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import type { AddressSuggestion } from '@/lib/geocoding';
 
 type AccountType = 'adopter' | 'shelter';
+
+// GPS point of the chosen address, sent with a shelter registration
+type Location = { latitude: number; longitude: number };
 
 // Shelter fields are only sent when "shelter" is chosen
 type RegisterFormValues = {
@@ -37,23 +42,42 @@ function RegisterPage() {
     register,
     handleSubmit,
     setError,
+    setValue,
     clearErrors,
     formState: { errors, isSubmitting },
     // A hidden field is forgotten: an adopter never sends shelter fields
   } = useForm<RegisterFormValues>({ shouldUnregister: true });
   const [accountType, setAccountType] = useState<AccountType>('adopter');
   const [isRegistered, setIsRegistered] = useState(false);
+  const [location, setLocation] = useState<Location | null>(null);
 
   function switchAccountType(type: AccountType) {
     setAccountType(type);
     clearErrors(); // errors of the other form no longer make sense
   }
 
+  // Click on a suggestion: fill the 3 fields and keep the point aside
+  function selectAddress(suggestion: AddressSuggestion) {
+    setValue('street', suggestion.street);
+    setValue('postalCode', suggestion.postalCode);
+    setValue('city', suggestion.city);
+    setLocation({
+      latitude: suggestion.latitude,
+      longitude: suggestion.longitude,
+    });
+    clearErrors(['street', 'postalCode', 'city']);
+  }
+
+  // Typing in one of the 3 fields after the click: the point no longer matches
+  const forgetLocation = () => setLocation(null);
+
   async function onSubmit(values: RegisterFormValues) {
+    const payload =
+      accountType === 'shelter' ? { ...values, ...location } : values;
     const response = await fetch(registerUrls[accountType], {
       method: 'POST',
       headers: { 'Content-Type': 'application/ld+json' },
-      body: JSON.stringify(values),
+      body: JSON.stringify(payload),
     });
 
     if (response.ok) {
@@ -64,7 +88,11 @@ function RegisterPage() {
     if (response.status === 422) {
       const body: { violations: Violation[] } = await response.json();
       for (const violation of body.violations) {
-        setError(violation.propertyPath as keyof RegisterFormValues, {
+        // A missing or wrong point is fixed in the address field
+        const field = ['latitude', 'longitude'].includes(violation.propertyPath)
+          ? 'street'
+          : violation.propertyPath;
+        setError(field as keyof RegisterFormValues, {
           message: violation.message,
         });
       }
@@ -164,12 +192,12 @@ function RegisterPage() {
               {...register('legalId')}
             />
 
-            <TextField
+            <AddressField
               id="street"
               label="Adresse"
-              autoComplete="street-address"
               error={errors.street?.message}
-              {...register('street')}
+              onSuggestionSelect={selectAddress}
+              {...register('street', { onChange: forgetLocation })}
             />
 
             <TextField
@@ -178,7 +206,7 @@ function RegisterPage() {
               inputMode="numeric"
               autoComplete="postal-code"
               error={errors.postalCode?.message}
-              {...register('postalCode')}
+              {...register('postalCode', { onChange: forgetLocation })}
             />
 
             <TextField
@@ -186,7 +214,7 @@ function RegisterPage() {
               label="Ville"
               autoComplete="address-level2"
               error={errors.city?.message}
-              {...register('city')}
+              {...register('city', { onChange: forgetLocation })}
             />
 
             <TextField
