@@ -33,6 +33,8 @@ services:
 
 ###> doctrine/doctrine-bundle ###
   database:
+    # The PostGIS image only exists for amd64: emulated on Apple Silicon Macs
+    platform: linux/amd64
     ports:
       - "5432"
 ###< doctrine/doctrine-bundle ###

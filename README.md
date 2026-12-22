@@ -47,21 +47,44 @@ Le projet avance par étapes, chacune livrée en petites pull requests
 
 ## Installation
 
-Le projet se développe dans un **Dev Container** (voir `.devcontainer/`) :
-rien d'autre à installer que le navigateur.
+Deux façons de travailler, au choix.
 
-**Avec GitHub Codespaces (recommandé)**
+**En local (utilisé au quotidien)**
+
+Prérequis : Git, [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+et [Node.js](https://nodejs.org/) 24 ou plus récent. PHP, Composer et la base
+de données tournent dans des conteneurs : rien d'autre à installer.
+
+```bash
+git clone https://github.com/aicinico/animatch.git
+cd animatch
+make start-api     # API, base de données et Mailpit
+cd web
+npm ci             # dépendances de l'interface, la première fois
+npm run dev        # interface sur http://localhost:5173
+```
+
+Le premier démarrage prend quelques minutes. Sur un Mac à puce Apple, la base
+de données est émulée, car l'image PostGIS n'existe que pour les processeurs
+Intel/AMD.
+
+Pour lancer aussi les tests de bout en bout en local :
+
+```bash
+cd e2e             # depuis la racine du projet
+npm ci
+npx playwright install chromium webkit
+```
+
+**Avec GitHub Codespaces (rien à installer)**
 
 1. Sur la page GitHub du dépôt : bouton **Code** → onglet **Codespaces** →
    **Create codespace on main**.
 2. Attendre la construction de l'environnement (quelques minutes la première
    fois).
 
-**En local (solution de secours)**
-
-Prérequis : Docker et VS Code avec l'extension Dev Containers. Cloner le
-dépôt, l'ouvrir dans VS Code, puis lancer la commande
-**Dev Containers: Reopen in Container**.
+L'environnement est décrit dans `.devcontainer/`. Le quota gratuit d'heures est
+limité : penser à arrêter le Codespace après usage.
 
 ## Lancer l'API
 
