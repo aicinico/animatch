@@ -17,6 +17,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
  * An animal to adopt, published by a shelter.
@@ -122,6 +123,59 @@ class Animal
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255)]
     public ?string $fosterCare = null;
+
+    // Dogs only, down to $dogCategory: always null for a cat
+    #[ORM\Column(nullable: true, enumType: Size::class)]
+    public ?Size $size = null;
+
+    #[ORM\Column(nullable: true, enumType: EnergyLevel::class)]
+    public ?EnergyLevel $energyLevel = null;
+
+    // For these four, null = the shelter does not know
+    #[ORM\Column(nullable: true)]
+    public ?bool $houseTrained = null;
+
+    #[ORM\Column(nullable: true)]
+    public ?bool $goodRecall = null;
+
+    #[ORM\Column(nullable: true)]
+    public ?bool $walksOnLeash = null;
+
+    #[ORM\Column(nullable: true)]
+    public ?bool $canStayAlone = null;
+
+    #[ORM\Column(nullable: true, enumType: DogCategory::class)]
+    public ?DogCategory $dogCategory = null;
+
+    #[Assert\Callback]
+    public function validateDogDetails(ExecutionContextInterface $context): void
+    {
+        // isset: the species may be missing from the request
+        if (!isset($this->species) || Species::Dog !== $this->species) {
+            return;
+        }
+
+        if (null === $this->size) {
+            $context->buildViolation('Choisissez le gabarit.')->atPath('size')->addViolation();
+        }
+        if (null === $this->energyLevel) {
+            $context->buildViolation("Choisissez le niveau d'énergie.")->atPath('energyLevel')->addViolation();
+        }
+        if (null === $this->dogCategory) {
+            $context->buildViolation('Choisissez la catégorie.')->atPath('dogCategory')->addViolation();
+        }
+    }
+
+    public function clearDogDetails(): void
+    {
+        $this->size = null;
+        $this->energyLevel = null;
+        $this->houseTrained = null;
+        $this->goodRecall = null;
+        $this->walksOnLeash = null;
+        $this->canStayAlone = null;
+        $this->dogCategory = null;
+    }
 
     public function getId(): ?int
     {

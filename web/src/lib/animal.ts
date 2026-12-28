@@ -18,6 +18,14 @@ export type Animal = {
   specialNeeds?: string | null;
   adoptionFee: number;
   fosterCare?: string | null;
+  // Dogs only
+  size?: 'SMALL' | 'MEDIUM' | 'LARGE' | null;
+  energyLevel?: 'LOW' | 'MEDIUM' | 'HIGH' | null;
+  houseTrained?: boolean | null;
+  goodRecall?: boolean | null;
+  walksOnLeash?: boolean | null;
+  canStayAlone?: boolean | null;
+  dogCategory?: 'NONE' | 'FIRST' | 'SECOND' | null;
 };
 
 // 'unknown' = the shelter could not test
@@ -41,6 +49,13 @@ export type AnimalFormValues = {
   specialNeeds: string;
   adoptionFee: string;
   fosterCare: string;
+  size: string;
+  energyLevel: string;
+  houseTrained: Answer;
+  goodRecall: Answer;
+  walksOnLeash: Answer;
+  canStayAlone: Answer;
+  dogCategory: string;
 };
 
 export const SPECIES_LABELS = { CAT: 'Chat', DOG: 'Chien' };
@@ -78,6 +93,13 @@ export function toFormValues(animal?: Animal): AnimalFormValues {
     specialNeeds: animal?.specialNeeds ?? '',
     adoptionFee: animal ? String(animal.adoptionFee) : '',
     fosterCare: animal?.fosterCare ?? '',
+    size: animal?.size ?? '',
+    energyLevel: animal?.energyLevel ?? '',
+    houseTrained: toAnswer(animal?.houseTrained),
+    goodRecall: toAnswer(animal?.goodRecall),
+    walksOnLeash: toAnswer(animal?.walksOnLeash),
+    canStayAlone: toAnswer(animal?.canStayAlone),
+    dogCategory: animal?.dogCategory ?? '',
   };
 }
 
@@ -92,6 +114,14 @@ export function toPayload(values: AnimalFormValues) {
     specialNeeds: values.specialNeeds || null,
     adoptionFee: Number(values.adoptionFee),
     fosterCare: values.fosterCare || null,
+    // For a cat, the API clears these fields
+    size: values.size || null,
+    energyLevel: values.energyLevel || null,
+    houseTrained: fromAnswer(values.houseTrained),
+    goodRecall: fromAnswer(values.goodRecall),
+    walksOnLeash: fromAnswer(values.walksOnLeash),
+    canStayAlone: fromAnswer(values.canStayAlone),
+    dogCategory: values.dogCategory || null,
   };
 }
 

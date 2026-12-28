@@ -9,6 +9,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\State\ProcessorInterface;
 use App\Entity\AdvertiserStatus;
 use App\Entity\Animal;
+use App\Entity\Species;
 use App\Repository\AdvertiserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -39,6 +40,11 @@ final class MyAnimalProcessor implements ProcessorInterface
         // The owner comes from the JWT, never from the client
         if ($operation instanceof Post) {
             $data->setAdvertiser($advertiser);
+        }
+
+        // A cat never keeps dog details, even when a dog is corrected into a cat
+        if (Species::Dog !== $data->species) {
+            $data->clearDogDetails();
         }
 
         $this->entityManager->persist($data);

@@ -181,12 +181,18 @@ nécessite pas d'accord préalable.
       /api/me/animals/{id}` : un refuge ne voit que ses animaux, et doit
       être validé pour en publier
     - Reporté : suppression d'une fiche créée par erreur
-  - [x] PR 3.2 : interface « Mes animaux »
+  - [x] PR 3.2 : interface « Mes animaux » (#21)
     - [x] Pages `/mes-animaux` (liste) et `/mes-animaux/nouveau` ou
       `/mes-animaux/:id` (même formulaire), lien sur l'accueil d'un
       refuge validé, composant `SelectField`
     - Reporté : listes déroulantes de shadcn/ui (étape 10)
-  - [ ] PR 3.3 : champs propres aux chiens
+  - [x] PR 3.3 : champs propres aux chiens
+    - [x] Gabarit, énergie et catégorie obligatoires pour un chien ;
+      propreté, rappel, laisse et solitude à trois réponses
+    - [x] Champs effacés par le serveur si l'animal n'est pas un chien
+    - [x] Interface : bloc `DogFields`, affiché si l'espèce est « Chien »
+    - À vérifier avant un pilote : règles de cession des chiens de
+      1re catégorie
   - [ ] PR 3.4 : photos
   - [ ] PR 3.5 : critères de tri
   - [ ] PR 3.6 : données de démonstration
@@ -245,3 +251,7 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   « Je ne sais pas » conservé, champs obligatoires vides → messages en
   français, animal d'un autre refuge → « introuvable », refuge non validé
   → message clair, lien visible seulement pour un refuge validé
+- PR 3.3 : chien sans gabarit, énergie ou catégorie → 422 sous chaque
+  champ, chat avec des champs de chien → champs effacés, chien corrigé en
+  chat → champs effacés, bloc affiché seulement pour un chien, mention
+  légale affichée pour la 1re et la 2e catégorie
