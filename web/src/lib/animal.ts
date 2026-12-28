@@ -1,3 +1,10 @@
+// The files are WebP pictures: thumb = 300 px, card = 1080 px
+export type AnimalPhoto = {
+  id: number;
+  thumbUrl: string;
+  cardUrl: string;
+};
+
 // What GET /api/me/animals returns (the API leaves out empty values)
 export type Animal = {
   id: number;
@@ -26,6 +33,8 @@ export type Animal = {
   walksOnLeash?: boolean | null;
   canStayAlone?: boolean | null;
   dogCategory?: 'NONE' | 'FIRST' | 'SECOND' | null;
+  // The first one is the main photo
+  photos: AnimalPhoto[];
 };
 
 // 'unknown' = the shelter could not test

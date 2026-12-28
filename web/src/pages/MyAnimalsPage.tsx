@@ -49,17 +49,34 @@ function MyAnimalsPage() {
           )}
           <ul className="mt-4 flex flex-col gap-2">
             {animals.map((animal) => (
-              <li key={animal.id} className="rounded-md border p-3">
-                <Link
-                  to={`/mes-animaux/${animal.id}`}
-                  className="font-medium underline"
-                >
-                  {animal.name}
-                </Link>
-                <p>
-                  {SPECIES_LABELS[animal.species]} ·{' '}
-                  {formatAge(animal.birthDate)} · {STATUS_LABELS[animal.status]}
-                </p>
+              <li
+                key={animal.id}
+                className="flex items-center gap-3 rounded-md border p-3"
+              >
+                {animal.photos.length > 0 ? (
+                  <img
+                    src={animal.photos[0].thumbUrl}
+                    alt=""
+                    className="size-16 rounded-md object-cover"
+                  />
+                ) : (
+                  <p className="flex size-16 items-center rounded-md border text-center text-xs">
+                    Pas de photo
+                  </p>
+                )}
+                <div>
+                  <Link
+                    to={`/mes-animaux/${animal.id}`}
+                    className="font-medium underline"
+                  >
+                    {animal.name}
+                  </Link>
+                  <p>
+                    {SPECIES_LABELS[animal.species]} ·{' '}
+                    {formatAge(animal.birthDate)} ·{' '}
+                    {STATUS_LABELS[animal.status]}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>

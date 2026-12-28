@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router';
+import AnimalPhotos from '@/components/AnimalPhotos';
 import DogFields from '@/components/DogFields';
 import SelectField from '@/components/SelectField';
 import TextField from '@/components/TextField';
@@ -68,7 +69,9 @@ function AnimalPage() {
     );
 
     if (response.ok) {
-      navigate('/mes-animaux');
+      const animal: Animal = await response.json();
+      // After a creation: on to its own page, to add the photos
+      navigate(id ? '/mes-animaux' : `/mes-animaux/${animal.id}`);
       return;
     }
 
@@ -97,6 +100,8 @@ function AnimalPage() {
       {view === 'unavailable' && (
         <p role="alert">Cet animal est introuvable.</p>
       )}
+
+      {id && view === 'form' && <AnimalPhotos animalId={id} />}
 
       {view === 'form' && (
         <FormProvider {...form}>
