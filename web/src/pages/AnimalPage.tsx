@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router';
+import DogFields from '@/components/DogFields';
 import SelectField from '@/components/SelectField';
 import TextField from '@/components/TextField';
 import { Button } from '@/components/ui/button';
@@ -22,13 +23,16 @@ function AnimalPage() {
   const [view, setView] = useState<'loading' | 'form' | 'unavailable'>(
     id ? 'loading' : 'form',
   );
+  const form = useForm<AnimalFormValues>({ defaultValues: toFormValues() });
   const {
     register,
+    control,
     handleSubmit,
     reset,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<AnimalFormValues>({ defaultValues: toFormValues() });
+  } = form;
+  const species = useWatch({ control, name: 'species' });
 
   // When editing: fill the form with the current values
   useEffect(() => {
@@ -95,184 +99,188 @@ function AnimalPage() {
       )}
 
       {view === 'form' && (
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-          className="flex flex-col gap-4"
-        >
-          <TextField
-            id="name"
-            label="Nom"
-            maxLength={100}
-            error={errors.name?.message}
-            {...register('name')}
-          />
-
-          <SelectField
-            id="species"
-            label="Espèce"
-            error={errors.species?.message}
-            {...register('species', {
-              required: "Choisissez l'espèce.",
-            })}
+        <FormProvider {...form}>
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
+            className="flex flex-col gap-4"
           >
-            <option value="">Choisir…</option>
-            <option value="CAT">Chat</option>
-            <option value="DOG">Chien</option>
-          </SelectField>
-
-          <SelectField
-            id="sex"
-            label="Sexe"
-            error={errors.sex?.message}
-            {...register('sex', { required: 'Choisissez le sexe.' })}
-          >
-            <option value="">Choisir…</option>
-            <option value="MALE">Mâle</option>
-            <option value="FEMALE">Femelle</option>
-          </SelectField>
-
-          <TextField
-            id="birthDate"
-            label="Date de naissance"
-            type="date"
-            error={errors.birthDate?.message}
-            {...register('birthDate', {
-              required: 'Indiquez la date de naissance.',
-            })}
-          />
-
-          <label className="flex items-center gap-2">
-            <input type="checkbox" {...register('birthDateApproximate')} />
-            Date approximative
-          </label>
-
-          <TextField
-            id="breed"
-            label="Race ou apparence"
-            maxLength={100}
-            error={errors.breed?.message}
-            {...register('breed')}
-          />
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea
-              id="description"
-              maxLength={2000}
-              aria-invalid={errors.description ? true : undefined}
-              aria-describedby="description-error"
-              {...register('description')}
+            <TextField
+              id="name"
+              label="Nom"
+              maxLength={100}
+              error={errors.name?.message}
+              {...register('name')}
             />
-            {errors.description && (
-              <p id="description-error" className="text-sm text-destructive">
-                {errors.description.message}
+
+            <SelectField
+              id="species"
+              label="Espèce"
+              error={errors.species?.message}
+              {...register('species', {
+                required: "Choisissez l'espèce.",
+              })}
+            >
+              <option value="">Choisir…</option>
+              <option value="CAT">Chat</option>
+              <option value="DOG">Chien</option>
+            </SelectField>
+
+            {species === 'DOG' && <DogFields />}
+
+            <SelectField
+              id="sex"
+              label="Sexe"
+              error={errors.sex?.message}
+              {...register('sex', { required: 'Choisissez le sexe.' })}
+            >
+              <option value="">Choisir…</option>
+              <option value="MALE">Mâle</option>
+              <option value="FEMALE">Femelle</option>
+            </SelectField>
+
+            <TextField
+              id="birthDate"
+              label="Date de naissance"
+              type="date"
+              error={errors.birthDate?.message}
+              {...register('birthDate', {
+                required: 'Indiquez la date de naissance.',
+              })}
+            />
+
+            <label className="flex items-center gap-2">
+              <input type="checkbox" {...register('birthDateApproximate')} />
+              Date approximative
+            </label>
+
+            <TextField
+              id="breed"
+              label="Race ou apparence"
+              maxLength={100}
+              error={errors.breed?.message}
+              {...register('breed')}
+            />
+
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="description">Description</Label>
+              <Textarea
+                id="description"
+                maxLength={2000}
+                aria-invalid={errors.description ? true : undefined}
+                aria-describedby="description-error"
+                {...register('description')}
+              />
+              {errors.description && (
+                <p id="description-error" className="text-sm text-destructive">
+                  {errors.description.message}
+                </p>
+              )}
+            </div>
+
+            <label className="flex items-center gap-2">
+              <input type="checkbox" {...register('sterilized')} />
+              Stérilisé
+            </label>
+
+            <label className="flex items-center gap-2">
+              <input type="checkbox" {...register('vaccinated')} />
+              Vacciné
+            </label>
+
+            <SelectField
+              id="identification"
+              label="Identification"
+              {...register('identification')}
+            >
+              <option value="">Non identifié</option>
+              <option value="CHIP">Puce</option>
+              <option value="TATTOO">Tatouage</option>
+            </SelectField>
+
+            <SelectField
+              id="goodWithCats"
+              label="Entente avec les chats"
+              {...register('goodWithCats')}
+            >
+              <option value="unknown">Je ne sais pas</option>
+              <option value="yes">Oui</option>
+              <option value="no">Non</option>
+            </SelectField>
+
+            <SelectField
+              id="goodWithDogs"
+              label="Entente avec les chiens"
+              {...register('goodWithDogs')}
+            >
+              <option value="unknown">Je ne sais pas</option>
+              <option value="yes">Oui</option>
+              <option value="no">Non</option>
+            </SelectField>
+
+            <SelectField
+              id="goodWithChildren"
+              label="Entente avec les enfants"
+              {...register('goodWithChildren')}
+            >
+              <option value="unknown">Je ne sais pas</option>
+              <option value="yes">Oui</option>
+              <option value="no">Non</option>
+            </SelectField>
+
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="specialNeeds">
+                Besoins particuliers (facultatif)
+              </Label>
+              <Textarea
+                id="specialNeeds"
+                maxLength={1000}
+                aria-invalid={errors.specialNeeds ? true : undefined}
+                aria-describedby="specialNeeds-error"
+                {...register('specialNeeds')}
+              />
+              {errors.specialNeeds && (
+                <p id="specialNeeds-error" className="text-sm text-destructive">
+                  {errors.specialNeeds.message}
+                </p>
+              )}
+            </div>
+
+            <TextField
+              id="adoptionFee"
+              label="Frais d'adoption (en euros)"
+              inputMode="numeric"
+              error={errors.adoptionFee?.message}
+              {...register('adoptionFee', {
+                required: "Indiquez les frais d'adoption.",
+                pattern: {
+                  value: /^\d+$/,
+                  message: 'Indiquez un nombre entier.',
+                },
+                max: { value: 2000, message: 'Le maximum est de 2000 €.' },
+              })}
+            />
+
+            <TextField
+              id="fosterCare"
+              label="Famille d'accueil (facultatif)"
+              maxLength={255}
+              placeholder="Par exemple : vers Lyon 7e"
+              error={errors.fosterCare?.message}
+              {...register('fosterCare')}
+            />
+
+            {errors.root && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.root.message}
               </p>
             )}
-          </div>
 
-          <label className="flex items-center gap-2">
-            <input type="checkbox" {...register('sterilized')} />
-            Stérilisé
-          </label>
-
-          <label className="flex items-center gap-2">
-            <input type="checkbox" {...register('vaccinated')} />
-            Vacciné
-          </label>
-
-          <SelectField
-            id="identification"
-            label="Identification"
-            {...register('identification')}
-          >
-            <option value="">Non identifié</option>
-            <option value="CHIP">Puce</option>
-            <option value="TATTOO">Tatouage</option>
-          </SelectField>
-
-          <SelectField
-            id="goodWithCats"
-            label="Entente avec les chats"
-            {...register('goodWithCats')}
-          >
-            <option value="unknown">Je ne sais pas</option>
-            <option value="yes">Oui</option>
-            <option value="no">Non</option>
-          </SelectField>
-
-          <SelectField
-            id="goodWithDogs"
-            label="Entente avec les chiens"
-            {...register('goodWithDogs')}
-          >
-            <option value="unknown">Je ne sais pas</option>
-            <option value="yes">Oui</option>
-            <option value="no">Non</option>
-          </SelectField>
-
-          <SelectField
-            id="goodWithChildren"
-            label="Entente avec les enfants"
-            {...register('goodWithChildren')}
-          >
-            <option value="unknown">Je ne sais pas</option>
-            <option value="yes">Oui</option>
-            <option value="no">Non</option>
-          </SelectField>
-
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="specialNeeds">
-              Besoins particuliers (facultatif)
-            </Label>
-            <Textarea
-              id="specialNeeds"
-              maxLength={1000}
-              aria-invalid={errors.specialNeeds ? true : undefined}
-              aria-describedby="specialNeeds-error"
-              {...register('specialNeeds')}
-            />
-            {errors.specialNeeds && (
-              <p id="specialNeeds-error" className="text-sm text-destructive">
-                {errors.specialNeeds.message}
-              </p>
-            )}
-          </div>
-
-          <TextField
-            id="adoptionFee"
-            label="Frais d'adoption (en euros)"
-            inputMode="numeric"
-            error={errors.adoptionFee?.message}
-            {...register('adoptionFee', {
-              required: "Indiquez les frais d'adoption.",
-              pattern: {
-                value: /^\d+$/,
-                message: 'Indiquez un nombre entier.',
-              },
-              max: { value: 2000, message: 'Le maximum est de 2000 €.' },
-            })}
-          />
-
-          <TextField
-            id="fosterCare"
-            label="Famille d'accueil (facultatif)"
-            maxLength={255}
-            placeholder="Par exemple : vers Lyon 7e"
-            error={errors.fosterCare?.message}
-            {...register('fosterCare')}
-          />
-
-          {errors.root && (
-            <p role="alert" className="text-sm text-destructive">
-              {errors.root.message}
-            </p>
-          )}
-
-          <Button type="submit" disabled={isSubmitting}>
-            Enregistrer
-          </Button>
-        </form>
+            <Button type="submit" disabled={isSubmitting}>
+              Enregistrer
+            </Button>
+          </form>
+        </FormProvider>
       )}
 
       <p className="mt-6">
