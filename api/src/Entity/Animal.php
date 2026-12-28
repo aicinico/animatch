@@ -13,6 +13,8 @@ use ApiPlatform\Metadata\Post;
 use App\Repository\AnimalRepository;
 use App\State\MyAnimalProcessor;
 use App\State\MyAnimalProvider;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
@@ -147,6 +149,20 @@ class Animal
     #[ORM\Column(nullable: true, enumType: DogCategory::class)]
     public ?DogCategory $dogCategory = null;
 
+    /**
+     * Oldest first: the first one is the main photo.
+     *
+     * @var Collection<int, AnimalPhoto>
+     */
+    #[ORM\OneToMany(targetEntity: AnimalPhoto::class, mappedBy: 'animal')]
+    #[ORM\OrderBy(['id' => 'ASC'])]
+    private Collection $photos;
+
+    public function __construct()
+    {
+        $this->photos = new ArrayCollection();
+    }
+
     #[Assert\Callback]
     public function validateDogDetails(ExecutionContextInterface $context): void
     {
@@ -197,5 +213,19 @@ class Animal
     public function getStatus(): AnimalStatus
     {
         return $this->status;
+    }
+
+    /**
+     * Read only: photos are added and removed by AnimalPhotoController.
+     *
+     * @return list<array{id: int|null, thumbUrl: string, cardUrl: string}>
+     */
+    public function getPhotos(): array
+    {
+        return array_values($this->photos->map(static fn (AnimalPhoto $photo): array => [
+            'id' => $photo->getId(),
+            'thumbUrl' => "/uploads/{$photo->getName()}-thumb.webp",
+            'cardUrl' => "/uploads/{$photo->getName()}-card.webp",
+        ])->toArray());
     }
 }
