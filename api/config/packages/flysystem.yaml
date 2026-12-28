@@ -1,0 +1,9 @@
+# Where files are stored. To move the photos online later, only change the adapter
+# https://github.com/thephpleague/flysystem-bundle/blob/master/docs/1-getting-started.md
+flysystem:
+    storages:
+        # Injected as $photosStorage. Inside public/: the web server sends the photos itself
+        photos.storage:
+            adapter: 'local'
+            options:
+                directory: '%kernel.project_dir%/public/uploads'

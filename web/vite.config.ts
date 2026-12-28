@@ -17,6 +17,12 @@ export default defineConfig({
         changeOrigin: true,
         secure: false, // accepts Caddy's self-signed development certificate
       },
+      // Animal photos, sent by the same server
+      '/uploads': {
+        target: 'https://localhost',
+        changeOrigin: true,
+        secure: false,
+      },
     },
   },
 });
