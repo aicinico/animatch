@@ -193,14 +193,16 @@ nécessite pas d'accord préalable.
     - [x] Interface : bloc `DogFields`, affiché si l'espèce est « Chien »
     - À vérifier avant un pilote : règles de cession des chiens de
       1re catégorie
-  - [x] PR 3.4a : API des photos
+  - [x] PR 3.4 : photos
     - [x] `POST /api/me/animals/{id}/photos` et `DELETE
       /api/me/animals/{id}/photos/{photoId}` ; 6 photos et 10 Mo maximum
     - [x] Deux fichiers WebP par photo (carte 1080 px, miniature 300 px),
       original et position GPS non conservés ; Intervention Image et
       Flysystem, fichiers dans `api/public/uploads/`
+    - [x] Interface : ajout et suppression dans la fiche (`AnimalPhotos`,
+      enregistrés tout de suite), miniature dans la liste ; après une
+      création, le refuge arrive sur la fiche pour ajouter les photos
     - Reporté : choix de l'ordre (la première photo est la principale)
-  - [ ] PR 3.4b : interface des photos
   - [ ] PR 3.5 : critères de tri
   - [ ] PR 3.6 : données de démonstration
 - [ ] Étapes 4 à 10 : voir `docs/architecture.md` §13
@@ -262,8 +264,10 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   champ, chat avec des champs de chien → champs effacés, chien corrigé en
   chat → champs effacés, bloc affiché seulement pour un chien, mention
   légale affichée pour la 1re et la 2e catégorie
-- PR 3.4a : photo sans jeton → 401, animal d'un autre refuge → 404 (ajout
+- PR 3.4 : photo sans jeton → 401, animal d'un autre refuge → 404 (ajout
   et suppression), refuge non validé → 403, faux JPEG, fichier trop lourd
   ou trop grand → 422 avec un message en français, 7e photo → 422, position
   GPS absente des fichiers créés, photo en portrait à l'endroit, fichiers
-  supprimés du disque avec la photo
+  supprimés du disque avec la photo ; dans l'interface : ajout de plusieurs
+  photos, photo refusée nommée et suivantes non envoyées, annulation de la
+  suppression, miniature dans la liste
