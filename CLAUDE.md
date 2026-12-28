@@ -138,7 +138,7 @@ nécessite pas d'accord préalable.
       `/mot-de-passe-oublie` et `/nouveau-mot-de-passe`
     - Reporté : envoi des e-mails en différé (Messenger), pour que le temps
       de réponse ne trahisse pas l'existence d'un compte
-- [ ] Étape 2 — Refuges et admin
+- [x] Étape 2 — Refuges et admin
   - [x] PR 2.1 : inscription d'un refuge (#15)
     - [x] Entité `Advertiser` (type `SHELTER`, statut `PENDING` /
       `VALIDATED` / `REJECTED`, motif de refus), liée 1:1 au compte
@@ -159,7 +159,7 @@ nécessite pas d'accord préalable.
       le point ; le point est oublié si l'adresse est retouchée
     - Reporté : navigation au clavier dans la liste (Combobox, étape 10),
       index spatial (étape 5), outre-mer
-  - [x] PR 2.3 : espace admin (validation, refus avec motif)
+  - [x] PR 2.3 : espace admin (validation, refus avec motif) (#18)
     - [x] EasyAdmin sur `/admin` : liste des refuges, seuls le statut et le
       motif de refus sont modifiables ; motif obligatoire en cas de refus
     - [x] Connexion HTTP Basic réservée à `ROLE_ADMIN` ; compte créé avec
@@ -167,15 +167,29 @@ nécessite pas d'accord préalable.
     - [x] E-mail au refuge quand il est validé ou refusé
     - Reporté : page de connexion, déconnexion et limite de tentatives
       (avant une mise en ligne)
-  - [x] PR 2.4 : correction de la fiche après un refus
+  - [x] PR 2.4 : correction de la fiche après un refus (#19)
     - [x] API : `GET /api/me/shelter` (fiche, statut, motif) et
       `PUT /api/me/shelter` (refuge refusé uniquement, repasse en attente)
     - [x] Interface : statut du refuge sur l'accueil, page `/mon-refuge`,
       champs communs avec l'inscription (`ShelterFields`)
     - Reporté : modification de la fiche par un refuge validé
-- [ ] Étapes 3 à 10 : voir `docs/architecture.md` §13
+- [ ] Étape 3 — Fiches animaux
+  - [x] PR 3.1 : API des fiches animaux (champs communs)
+    - [x] Entité `Animal`, liée à la fiche du refuge ; ententes à trois
+      réponses (oui, non, inconnu)
+    - [x] `GET` / `POST /api/me/animals`, `GET` / `PATCH
+      /api/me/animals/{id}` : un refuge ne voit que ses animaux, et doit
+      être validé pour en publier
+    - Reporté : suppression d'une fiche créée par erreur
+  - [ ] PR 3.2 : interface « Mes animaux » (liste et formulaire)
+  - [ ] PR 3.3 : champs propres aux chiens
+  - [ ] PR 3.4 : photos
+  - [ ] PR 3.5 : critères de tri
+  - [ ] PR 3.6 : données de démonstration
+- [ ] Étapes 4 à 10 : voir `docs/architecture.md` §13
 
-Tenir cette section à jour à la fin de chaque pull request.
+Tenir cette section à jour à la fin de chaque pull request (avec son numéro).
+Quand une étape se termine, la cocher ici et dans le `README.md`.
 
 ## À tester plus tard
 
@@ -217,3 +231,8 @@ Tenir cette section à jour à la fin de chaque pull request.
   correction d'un refuge en attente ou validé → 409, statut et motif
   envoyés par le client ignorés, fiche corrigée → de nouveau en attente et
   motif effacé, adresse retouchée sans nouvelle suggestion → 422
+- PR 3.1 : `/api/me/animals` sans jeton → 401, compte adoptant → 403,
+  refuge en attente ou refusé → 403 à la création et à la modification,
+  animal d'un autre refuge → 404 (lecture et modification), statut et
+  refuge envoyés par le client ignorés, espèce inconnue ou date future
+  → 422, `PATCH` d'un seul champ → les autres inchangés
