@@ -174,14 +174,18 @@ nécessite pas d'accord préalable.
       champs communs avec l'inscription (`ShelterFields`)
     - Reporté : modification de la fiche par un refuge validé
 - [ ] Étape 3 — Fiches animaux
-  - [x] PR 3.1 : API des fiches animaux (champs communs)
+  - [x] PR 3.1 : API des fiches animaux (champs communs) (#20)
     - [x] Entité `Animal`, liée à la fiche du refuge ; ententes à trois
       réponses (oui, non, inconnu)
     - [x] `GET` / `POST /api/me/animals`, `GET` / `PATCH
       /api/me/animals/{id}` : un refuge ne voit que ses animaux, et doit
       être validé pour en publier
     - Reporté : suppression d'une fiche créée par erreur
-  - [ ] PR 3.2 : interface « Mes animaux » (liste et formulaire)
+  - [x] PR 3.2 : interface « Mes animaux »
+    - [x] Pages `/mes-animaux` (liste) et `/mes-animaux/nouveau` ou
+      `/mes-animaux/:id` (même formulaire), lien sur l'accueil d'un
+      refuge validé, composant `SelectField`
+    - Reporté : listes déroulantes de shadcn/ui (étape 10)
   - [ ] PR 3.3 : champs propres aux chiens
   - [ ] PR 3.4 : photos
   - [ ] PR 3.5 : critères de tri
@@ -236,3 +240,8 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   animal d'un autre refuge → 404 (lecture et modification), statut et
   refuge envoyés par le client ignorés, espèce inconnue ou date future
   → 422, `PATCH` d'un seul champ → les autres inchangés
+- PR 3.2 : création puis modification d'un animal dans l'interface,
+  formulaire prérempli à l'identique, champ facultatif vidé → bien effacé,
+  « Je ne sais pas » conservé, champs obligatoires vides → messages en
+  français, animal d'un autre refuge → « introuvable », refuge non validé
+  → message clair, lien visible seulement pour un refuge validé

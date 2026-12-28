@@ -25,7 +25,14 @@ function ShelterStatus() {
       {shelter.status === 'PENDING' && (
         <p>Votre refuge est en attente de validation par notre équipe.</p>
       )}
-      {shelter.status === 'VALIDATED' && <p>Votre refuge est validé.</p>}
+      {shelter.status === 'VALIDATED' && (
+        <>
+          <p>Votre refuge est validé.</p>
+          <Link to="/mes-animaux" className="underline">
+            Gérer mes animaux
+          </Link>
+        </>
+      )}
       {shelter.status === 'REJECTED' && (
         <>
           <p>Votre inscription est refusée.</p>
