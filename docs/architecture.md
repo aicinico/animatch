@@ -163,8 +163,7 @@ reste possible plus tard.
 | Traitements en arrière-plan | **Messenger** |
 | E-mails | **Mailer** |
 | Notifications multi-canaux | **Notifier** + bibliothèque **Web Push** |
-| Envoi des photos | **VichUploaderBundle** |
-| Redimensionnement des photos | **LiipImagineBundle** |
+| Redimensionnement et conversion des photos | **Intervention Image** (remplace VichUploaderBundle et LiipImagineBundle, décision du 28/12/2026 : l'original n'est pas conservé) |
 | Abstraction du stockage | **Flysystem** |
 | Espace admin | **EasyAdmin** |
 | Jeux de données (tests et démo) | **Foundry** + **DoctrineFixturesBundle** |
@@ -251,7 +250,7 @@ Un `User` a soit un `AdopterProfile`, soit un `Advertiser`, soit aucun des deux 
 - Un animal adopté est **masqué, jamais supprimé** : les conversations doivent toujours afficher son nom et sa photo.
 
 **`AnimalPhoto`**
-- animal, position (ordre d'affichage), chemins de la miniature et de la version carte.
+- animal, nom aléatoire commun aux deux fichiers (miniature et carte). L'ordre d'affichage est l'ordre d'ajout.
 
 **`Swipe`**
 - adoptant, animal, sens (`LIKE` / `DISLIKE`), date.
