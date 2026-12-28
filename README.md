@@ -43,7 +43,9 @@ Le projet avance par étapes, chacune livrée en petites pull requests
 (voir [le découpage](docs/architecture.md#13-découpage-en-étapes)).
 
 - [x] Étape 0 — Socle
-- [ ] Étapes 1 à 10 — Fonctionnalités
+- [x] Étape 1 — Comptes
+- [x] Étape 2 — Refuges et admin
+- [ ] Étapes 3 à 10 — Fonctionnalités
 
 ## Installation
 
