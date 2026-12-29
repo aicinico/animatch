@@ -3,8 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import type { Animal, AnimalPhoto } from '@/lib/animal';
 import { apiFetch } from '@/lib/auth';
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // same limit as the API
+import { PHOTO_TYPES, uploadPhoto } from '@/lib/photo';
 
 async function fetchPhotos(url: string): Promise<AnimalPhoto[]> {
   const response = await apiFetch(url);
@@ -35,22 +34,6 @@ function AnimalPhotos({ animalId }: { animalId: string }) {
     };
   }, [url]);
 
-  // Returns an error message, or null when the photo is saved
-  async function sendPhoto(file: File): Promise<string | null> {
-    if (file.size > MAX_FILE_SIZE) {
-      return 'Choisissez une photo de 10 Mo maximum.';
-    }
-
-    // No Content-Type header: the browser sets it for a FormData
-    const body = new FormData();
-    body.append('photo', file);
-    const response = await apiFetch(`${url}/photos`, { method: 'POST', body });
-
-    if (response.ok) return null;
-    if (response.status === 422) return (await response.json()).message;
-    return "La photo n'a pas pu être envoyée.";
-  }
-
   async function addPhotos(event: ChangeEvent<HTMLInputElement>) {
     const input = event.target;
     setError('');
@@ -58,7 +41,7 @@ function AnimalPhotos({ animalId }: { animalId: string }) {
 
     // One at a time: the API resizes each photo while we wait
     for (const file of input.files ?? []) {
-      const message = await sendPhoto(file);
+      const message = await uploadPhoto(`${url}/photos`, file);
       if (message !== null) {
         setError(`${file.name} : ${message}`);
         break;
@@ -118,7 +101,7 @@ function AnimalPhotos({ animalId }: { animalId: string }) {
         id="photos"
         type="file"
         multiple
-        accept="image/jpeg,image/png,image/webp"
+        accept={PHOTO_TYPES}
         disabled={isBusy}
         onChange={addPhotos}
         aria-describedby="photos-help"
