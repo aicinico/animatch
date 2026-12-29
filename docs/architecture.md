@@ -232,7 +232,7 @@ Un `User` a soit un `AdopterProfile`, soit un `Advertiser`, soit aucun des deux 
 
 **`AdopterProfile`**
 - *Obligatoires* : prénom, confirmation d'être majeur, espèce recherchée (`CAT` / `DOG` / `BOTH`), type de logement, extérieur, présence d'enfants, animaux déjà présents (liste `CAT` / `DOG` / `OTHER`, vide si aucun), temps d'absence quotidien par tranche (obligatoire si l'espèce recherchée inclut le chien).
-- *Localisation* : source (`GPS` / `ADDRESS`), point géographique, libellé (ville), rayon de recherche en km.
+- *Localisation* : ville, latitude et longitude arrondies à 1 km environ (l'adresse n'est jamais conservée), rayon de recherche en km. Deux nombres suffisent, sans point PostGIS : la recherche porte sur la position des refuges. La source (GPS ou adresse) n'est pas enregistrée, car rien ne l'utilise.
 - *Facultatifs* : expérience, photo, texte de présentation (liste à compléter).
 - *Calculé* : indice de complétude (non stocké).
 

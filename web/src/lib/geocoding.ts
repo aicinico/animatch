@@ -40,3 +40,25 @@ export async function searchAddresses(
     return []; // IGN unreachable: no suggestions, the form still shows its errors
   }
 }
+
+// Reverse geocoding: the city around a GPS point, null if not found.
+// Rounded to about 1 km: the IGN does not need the exact position
+export async function findCity(
+  latitude: number,
+  longitude: number,
+): Promise<string | null> {
+  const url = new URL('https://data.geopf.fr/geocodage/reverse');
+  url.searchParams.set('lat', latitude.toFixed(2));
+  url.searchParams.set('lon', longitude.toFixed(2));
+  url.searchParams.set('index', 'address');
+  url.searchParams.set('limit', '1');
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    const body: { features: IgnFeature[] } = await response.json();
+    return body.features[0]?.properties.city ?? null;
+  } catch {
+    return null; // IGN unreachable
+  }
+}

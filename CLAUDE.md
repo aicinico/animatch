@@ -223,13 +223,18 @@ nécessite pas d'accord préalable.
     - [x] `GET` et `PATCH /api/me/profile` : `PATCH` crée le profil la
       première fois, puis le modifie ; `GET` → 404 avant cela
     - [x] Animaux déjà présents : une liste, vide si aucun
-  - [x] PR 4.2 : page « Mon profil »
+  - [x] PR 4.2 : page « Mon profil » (#27)
     - [x] Page `/mon-profil` (création et modification), encart sur
       l'accueil d'un adoptant (`AdopterStatus`)
     - [x] Animaux déjà présents : case « Aucun » à l'écran, liste vide
       envoyée à l'API
     - Reporté à l'étape 5 : bloquer le swipe tant que le profil est vide
-  - [ ] PR 4.3 : localisation (GPS ou adresse) et rayon de recherche
+  - [x] PR 4.3 : localisation (GPS ou adresse) et rayon de recherche
+    - [x] Ville, latitude, longitude et rayon (50 km par défaut) dans
+      `AdopterProfile` ; point arrondi à 1 km environ par le serveur
+    - [x] Interface : `LocationField` (suggestions de l'IGN ou bouton
+      « Utiliser ma position »)
+    - Reporté : curseur pour le rayon (étape 10)
   - [ ] PR 4.4 : champs facultatifs et indice de complétude
 - [ ] Étapes 4 bis à 10 : voir `docs/architecture.md` §13
 
@@ -314,3 +319,8 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   oubliés → messages en français, temps d'absence affiché seulement pour qui
   cherche un chien et effacé en passant à « Un chat », compte refuge ou panne
   → pas de formulaire, encart de l'accueil avant et après remplissage
+- PR 4.3 : profil sans lieu → 422 sous « Où cherchez-vous ? », lieu hors de
+  France → 422, point arrondi en base, rayon hors limites → 422, lieu retapé
+  sans choisir dans la liste → message et rien d'envoyé, position GPS
+  acceptée → ville affichée, position refusée → message, IGN injoignable →
+  « Ma position »

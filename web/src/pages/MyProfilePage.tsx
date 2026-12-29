@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
+import LocationField from '@/components/LocationField';
 import SelectField from '@/components/SelectField';
 import TextField from '@/components/TextField';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ function MyProfilePage() {
   const [view, setView] = useState<'loading' | 'form' | 'unavailable'>(
     'loading',
   );
+  const form = useForm<ProfileFormValues>({ defaultValues: EMPTY_PROFILE });
   const {
     register,
     control,
@@ -34,7 +36,7 @@ function MyProfilePage() {
     reset,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<ProfileFormValues>({ defaultValues: EMPTY_PROFILE });
+  } = form;
   const lookingFor = useWatch({ control, name: 'lookingFor' });
 
   // Once, when the page appears: fill the form with the current profile
@@ -73,7 +75,7 @@ function MyProfilePage() {
 
     if (response.status === 422) {
       const body: { violations: Violation[] } = await response.json();
-      showViolations(body.violations, setError);
+      showViolations(body.violations, setError, 'city');
       return;
     }
 
@@ -93,144 +95,163 @@ function MyProfilePage() {
       )}
 
       {view === 'form' && (
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-          className="flex flex-col gap-4"
-        >
-          <TextField
-            id="firstName"
-            label="Prénom"
-            autoComplete="given-name"
-            maxLength={50}
-            error={errors.firstName?.message}
-            {...register('firstName', { required: 'Indiquez votre prénom.' })}
-          />
-
-          <SelectField
-            id="lookingFor"
-            label="Je cherche"
-            error={errors.lookingFor?.message}
-            {...register('lookingFor', {
-              required: "Choisissez l'espèce recherchée.",
-            })}
+        <FormProvider {...form}>
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
+            className="flex flex-col gap-4"
           >
-            <option value="">Choisir…</option>
-            <option value="CAT">Un chat</option>
-            <option value="DOG">Un chien</option>
-            <option value="BOTH">Un chat ou un chien</option>
-          </SelectField>
+            <TextField
+              id="firstName"
+              label="Prénom"
+              autoComplete="given-name"
+              maxLength={50}
+              error={errors.firstName?.message}
+              {...register('firstName', { required: 'Indiquez votre prénom.' })}
+            />
 
-          {(lookingFor === 'DOG' || lookingFor === 'BOTH') && (
             <SelectField
-              id="dailyAbsence"
-              label="Temps d'absence par jour"
-              error={errors.dailyAbsence?.message}
-              {...register('dailyAbsence', {
-                required: "Indiquez votre temps d'absence.",
+              id="lookingFor"
+              label="Je cherche"
+              error={errors.lookingFor?.message}
+              {...register('lookingFor', {
+                required: "Choisissez l'espèce recherchée.",
               })}
             >
               <option value="">Choisir…</option>
-              <option value="UNDER_4H">Moins de 4 h</option>
-              <option value="FROM_4H_TO_6H">De 4 à 6 h</option>
-              <option value="FROM_6H_TO_8H">De 6 à 8 h</option>
-              <option value="OVER_8H">Plus de 8 h</option>
+              <option value="CAT">Un chat</option>
+              <option value="DOG">Un chien</option>
+              <option value="BOTH">Un chat ou un chien</option>
             </SelectField>
-          )}
 
-          <SelectField
-            id="housing"
-            label="Logement"
-            error={errors.housing?.message}
-            {...register('housing', {
-              required: 'Choisissez votre type de logement.',
-            })}
-          >
-            <option value="">Choisir…</option>
-            <option value="APARTMENT">Appartement</option>
-            <option value="HOUSE">Maison</option>
-          </SelectField>
+            {(lookingFor === 'DOG' || lookingFor === 'BOTH') && (
+              <SelectField
+                id="dailyAbsence"
+                label="Temps d'absence par jour"
+                error={errors.dailyAbsence?.message}
+                {...register('dailyAbsence', {
+                  required: "Indiquez votre temps d'absence.",
+                })}
+              >
+                <option value="">Choisir…</option>
+                <option value="UNDER_4H">Moins de 4 h</option>
+                <option value="FROM_4H_TO_6H">De 4 à 6 h</option>
+                <option value="FROM_6H_TO_8H">De 6 à 8 h</option>
+                <option value="OVER_8H">Plus de 8 h</option>
+              </SelectField>
+            )}
 
-          <SelectField
-            id="outdoor"
-            label="Extérieur"
-            error={errors.outdoor?.message}
-            {...register('outdoor', { required: 'Indiquez votre extérieur.' })}
-          >
-            <option value="">Choisir…</option>
-            <option value="NONE">Aucun</option>
-            <option value="BALCONY">Balcon</option>
-            <option value="GARDEN">Jardin</option>
-          </SelectField>
+            <LocationField />
 
-          <SelectField
-            id="hasChildren"
-            label="Enfants à la maison"
-            error={errors.hasChildren?.message}
-            {...register('hasChildren', {
-              required: 'Indiquez si des enfants vivent chez vous.',
-            })}
-          >
-            <option value="">Choisir…</option>
-            <option value="yes">Oui</option>
-            <option value="no">Non</option>
-          </SelectField>
+            <SelectField
+              id="searchRadius"
+              label="Rayon de recherche"
+              error={errors.searchRadius?.message}
+              {...register('searchRadius')}
+            >
+              <option value="10">10 km</option>
+              <option value="25">25 km</option>
+              <option value="50">50 km</option>
+              <option value="100">100 km</option>
+              <option value="200">200 km</option>
+            </SelectField>
 
-          <fieldset
-            className="flex flex-col gap-2"
-            aria-describedby="pets-error"
-          >
-            <legend className="mb-2 text-sm font-medium">
-              Animaux déjà présents
-            </legend>
-            {/* Same name for all: the checked values form a list */}
-            {PETS.map(({ value, label }) => (
-              <label key={value} className="flex items-center gap-2">
+            <SelectField
+              id="housing"
+              label="Logement"
+              error={errors.housing?.message}
+              {...register('housing', {
+                required: 'Choisissez votre type de logement.',
+              })}
+            >
+              <option value="">Choisir…</option>
+              <option value="APARTMENT">Appartement</option>
+              <option value="HOUSE">Maison</option>
+            </SelectField>
+
+            <SelectField
+              id="outdoor"
+              label="Extérieur"
+              error={errors.outdoor?.message}
+              {...register('outdoor', {
+                required: 'Indiquez votre extérieur.',
+              })}
+            >
+              <option value="">Choisir…</option>
+              <option value="NONE">Aucun</option>
+              <option value="BALCONY">Balcon</option>
+              <option value="GARDEN">Jardin</option>
+            </SelectField>
+
+            <SelectField
+              id="hasChildren"
+              label="Enfants à la maison"
+              error={errors.hasChildren?.message}
+              {...register('hasChildren', {
+                required: 'Indiquez si des enfants vivent chez vous.',
+              })}
+            >
+              <option value="">Choisir…</option>
+              <option value="yes">Oui</option>
+              <option value="no">Non</option>
+            </SelectField>
+
+            <fieldset
+              className="flex flex-col gap-2"
+              aria-describedby="pets-error"
+            >
+              <legend className="mb-2 text-sm font-medium">
+                Animaux déjà présents
+              </legend>
+              {/* Same name for all: the checked values form a list */}
+              {PETS.map(({ value, label }) => (
+                <label key={value} className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    value={value}
+                    {...register('pets', {
+                      required: 'Cochez au moins une réponse.',
+                    })}
+                  />
+                  {label}
+                </label>
+              ))}
+              {errors.pets && (
+                <p id="pets-error" className="text-sm text-destructive">
+                  {errors.pets.message}
+                </p>
+              )}
+            </fieldset>
+
+            <div className="flex flex-col gap-2">
+              <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
-                  value={value}
-                  {...register('pets', {
-                    required: 'Cochez au moins une réponse.',
+                  aria-describedby="adult-error"
+                  {...register('adult', {
+                    required: 'Vous devez être majeur pour adopter.',
                   })}
                 />
-                {label}
+                Je confirme être majeur
               </label>
-            ))}
-            {errors.pets && (
-              <p id="pets-error" className="text-sm text-destructive">
-                {errors.pets.message}
+              {errors.adult && (
+                <p id="adult-error" className="text-sm text-destructive">
+                  {errors.adult.message}
+                </p>
+              )}
+            </div>
+
+            {errors.root && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.root.message}
               </p>
             )}
-          </fieldset>
 
-          <div className="flex flex-col gap-2">
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                aria-describedby="adult-error"
-                {...register('adult', {
-                  required: 'Vous devez être majeur pour adopter.',
-                })}
-              />
-              Je confirme être majeur
-            </label>
-            {errors.adult && (
-              <p id="adult-error" className="text-sm text-destructive">
-                {errors.adult.message}
-              </p>
-            )}
-          </div>
-
-          {errors.root && (
-            <p role="alert" className="text-sm text-destructive">
-              {errors.root.message}
-            </p>
-          )}
-
-          <Button type="submit" disabled={isSubmitting}>
-            Enregistrer
-          </Button>
-        </form>
+            <Button type="submit" disabled={isSubmitting}>
+              Enregistrer
+            </Button>
+          </form>
+        </FormProvider>
       )}
 
       <p className="mt-6">
