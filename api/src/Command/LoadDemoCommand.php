@@ -99,6 +99,8 @@ final class LoadDemoCommand
         $profile->city = 'Villeurbanne';
         $profile->setLatitude(45.77)->setLongitude(4.88);
         $profile->searchRadius = 50;
+        // No experience and no photo: the profile is 70% complete
+        $profile->introduction = 'Je vis avec Pixel, un chat de 5 ans très sociable. Je travaille souvent à la maison et je cherche un compagnon calme.';
 
         $this->entityManager->persist($profile);
         $this->toValidate[] = $profile;
