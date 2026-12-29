@@ -231,7 +231,7 @@ Un `User` a soit un `AdopterProfile`, soit un `Advertiser`, soit aucun des deux 
 - e-mail (unique), mot de passe (haché), rôle, e-mail vérifié (oui/non), date de création.
 
 **`AdopterProfile`**
-- *Obligatoires* : prénom, confirmation d'être majeur, espèce recherchée (`CAT` / `DOG` / `BOTH`), type de logement, extérieur, présence d'enfants, animaux déjà présents (choix multiple : aucun, chats, chiens, autres), temps d'absence quotidien par tranche (obligatoire si l'espèce recherchée inclut le chien).
+- *Obligatoires* : prénom, confirmation d'être majeur, espèce recherchée (`CAT` / `DOG` / `BOTH`), type de logement, extérieur, présence d'enfants, animaux déjà présents (liste `CAT` / `DOG` / `OTHER`, vide si aucun), temps d'absence quotidien par tranche (obligatoire si l'espèce recherchée inclut le chien).
 - *Localisation* : source (`GPS` / `ADDRESS`), point géographique, libellé (ville), rayon de recherche en km.
 - *Facultatifs* : expérience, photo, texte de présentation (liste à compléter).
 - *Calculé* : indice de complétude (non stocké).

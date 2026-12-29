@@ -122,7 +122,7 @@ confirmation, puis crée des refuges et 12 animaux fictifs.
 | `grenoble@animatch.test` | Refuge validé, 5 animaux |
 | `attente@animatch.test` | Refuge en attente de validation |
 | `refuse@animatch.test` | Refuge refusé, avec un motif |
-| `adoptant@animatch.test` | Adoptant |
+| `adoptant@animatch.test` | Adoptant, avec un profil |
 
 Mot de passe de tous les comptes : `animatch-demo`. Il est public : ces comptes
 n'existent qu'en développement.
