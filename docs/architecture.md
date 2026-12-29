@@ -233,8 +233,8 @@ Un `User` a soit un `AdopterProfile`, soit un `Advertiser`, soit aucun des deux 
 **`AdopterProfile`**
 - *Obligatoires* : prénom, confirmation d'être majeur, espèce recherchée (`CAT` / `DOG` / `BOTH`), type de logement, extérieur, présence d'enfants, animaux déjà présents (liste `CAT` / `DOG` / `OTHER`, vide si aucun), temps d'absence quotidien par tranche (obligatoire si l'espèce recherchée inclut le chien).
 - *Localisation* : ville, latitude et longitude arrondies à 1 km environ (l'adresse n'est jamais conservée), rayon de recherche en km. Deux nombres suffisent, sans point PostGIS : la recherche porte sur la position des refuges. La source (GPS ou adresse) n'est pas enregistrée, car rien ne l'utilise.
-- *Facultatifs* : expérience, photo, texte de présentation (liste à compléter).
-- *Calculé* : indice de complétude (non stocké).
+- *Facultatifs* : expérience et présentation (textes libres), photo (nom aléatoire commun à deux fichiers, comme pour un animal).
+- *Calculé* : indice de complétude (non stocké) : 60 % pour les champs obligatoires, 20 % pour la photo, 10 % pour l'expérience, 10 % pour la présentation.
 
 **`Advertiser`**
 - type (`SHELTER`), nom, identifiant légal (SIRET / RNA), adresse, point géographique, coordonnées de contact, description, logo.

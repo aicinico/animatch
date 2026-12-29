@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 import LocationField from '@/components/LocationField';
+import ProfilePhoto from '@/components/ProfilePhoto';
 import SelectField from '@/components/SelectField';
 import TextField from '@/components/TextField';
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { apiFetch } from '@/lib/auth';
 import {
   EMPTY_PROFILE,
@@ -28,6 +31,7 @@ function MyProfilePage() {
   const [view, setView] = useState<'loading' | 'form' | 'unavailable'>(
     'loading',
   );
+  const [savedProfile, setSavedProfile] = useState<Profile | null>(null);
   const form = useForm<ProfileFormValues>({ defaultValues: EMPTY_PROFILE });
   const {
     register,
@@ -50,6 +54,7 @@ function MyProfilePage() {
         : null;
       if (ignore) return;
       if (profile) reset(toFormValues(profile));
+      setSavedProfile(profile);
       // 404 = not filled in yet: show an empty form.
       // Any other error: no form, so that nothing gets overwritten
       setView(profile || response.status === 404 ? 'form' : 'unavailable');
@@ -93,6 +98,9 @@ function MyProfilePage() {
       {view === 'unavailable' && (
         <p role="alert">Votre profil n'est pas disponible.</p>
       )}
+
+      {/* The API needs an existing profile to attach the photo to */}
+      {savedProfile && <ProfilePhoto initialPhoto={savedProfile.photo} />}
 
       {view === 'form' && (
         <FormProvider {...form}>
@@ -222,6 +230,42 @@ function MyProfilePage() {
                 </p>
               )}
             </fieldset>
+
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="experience">
+                Votre expérience avec les animaux (facultatif)
+              </Label>
+              <Textarea
+                id="experience"
+                maxLength={500}
+                aria-invalid={errors.experience ? true : undefined}
+                aria-describedby="experience-error"
+                {...register('experience')}
+              />
+              {errors.experience && (
+                <p id="experience-error" className="text-sm text-destructive">
+                  {errors.experience.message}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <Label htmlFor="introduction">
+                Votre présentation (facultatif)
+              </Label>
+              <Textarea
+                id="introduction"
+                maxLength={1000}
+                aria-invalid={errors.introduction ? true : undefined}
+                aria-describedby="introduction-error"
+                {...register('introduction')}
+              />
+              {errors.introduction && (
+                <p id="introduction-error" className="text-sm text-destructive">
+                  {errors.introduction.message}
+                </p>
+              )}
+            </div>
 
             <div className="flex flex-col gap-2">
               <label className="flex items-center gap-2">

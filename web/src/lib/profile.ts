@@ -13,6 +13,11 @@ export type Profile = {
   latitude?: number;
   longitude?: number;
   searchRadius: number; // in kilometres
+  experience?: string;
+  introduction?: string;
+  // Computed or changed apart: not in the form
+  photo?: { thumbUrl: string; cardUrl: string } | null;
+  completeness: number; // percentage
 };
 
 // What the form holds. An empty text = not answered yet
@@ -29,6 +34,8 @@ export type ProfileFormValues = {
   latitude: number | null; // null = no place chosen
   longitude: number | null;
   searchRadius: string;
+  experience: string;
+  introduction: string;
 };
 
 export const EMPTY_PROFILE: ProfileFormValues = {
@@ -44,6 +51,8 @@ export const EMPTY_PROFILE: ProfileFormValues = {
   latitude: null,
   longitude: null,
   searchRadius: '50',
+  experience: '',
+  introduction: '',
 };
 
 // API -> form
@@ -61,6 +70,8 @@ export function toFormValues(profile: Profile): ProfileFormValues {
     latitude: profile.latitude ?? null,
     longitude: profile.longitude ?? null,
     searchRadius: String(profile.searchRadius),
+    experience: profile.experience ?? '',
+    introduction: profile.introduction ?? '',
   };
 }
 
@@ -74,5 +85,7 @@ export function toPayload(values: ProfileFormValues) {
     // Only asked to those looking for a dog
     dailyAbsence: values.lookingFor === 'CAT' ? null : values.dailyAbsence,
     searchRadius: Number(values.searchRadius),
+    experience: values.experience.trim() || null,
+    introduction: values.introduction.trim() || null,
   };
 }

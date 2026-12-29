@@ -46,7 +46,8 @@ Le projet avance par étapes, chacune livrée en petites pull requests
 - [x] Étape 1 — Comptes
 - [x] Étape 2 — Refuges et admin
 - [x] Étape 3 — Fiches animaux
-- [ ] Étapes 4 à 10 — Fonctionnalités
+- [x] Étape 4 — Profil adoptant
+- [ ] Étapes 4 bis à 10 — Tests de rattrapage et fonctionnalités
 
 ## Installation
 

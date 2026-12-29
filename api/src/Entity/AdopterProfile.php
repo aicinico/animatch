@@ -110,6 +110,20 @@ class AdopterProfile
     #[Assert\Range(min: 1, max: 200)]
     public int $searchRadius = 50;
 
+    // Optional, down to $photoName: they raise the completeness
+    #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\Length(max: 500)]
+    public ?string $experience = null;
+
+    #[ORM\Column(type: 'text', nullable: true)]
+    #[Assert\Length(max: 1000)]
+    public ?string $introduction = null;
+
+    // Changed by ProfilePhotoController only. The API gives the URLs (getPhoto)
+    #[ORM\Column(length: 32, nullable: true)]
+    #[ApiProperty(readable: false, writable: false)]
+    private ?string $photoName = null;
+
     public function __construct(User $user)
     {
         $this->user = $user;
@@ -122,6 +136,49 @@ class AdopterProfile
         if (isset($this->lookingFor) && LookingFor::Cat !== $this->lookingFor && null === $this->dailyAbsence) {
             $context->buildViolation("Indiquez votre temps d'absence.")->atPath('dailyAbsence')->addViolation();
         }
+    }
+
+    /**
+     * Percentage shown to the adopter, then to the shelters. Never stored.
+     */
+    public function getCompleteness(): int
+    {
+        $completeness = 60; // the required fields are always filled in
+
+        if (null !== $this->photoName) {
+            $completeness += 20;
+        }
+        if ('' !== trim($this->experience ?? '')) {
+            $completeness += 10;
+        }
+        if ('' !== trim($this->introduction ?? '')) {
+            $completeness += 10;
+        }
+
+        return $completeness;
+    }
+
+    /**
+     * @return array{thumbUrl: string, cardUrl: string}|null
+     */
+    public function getPhoto(): ?array
+    {
+        return null === $this->photoName ? null : [
+            'thumbUrl' => "/uploads/{$this->photoName}-thumb.webp",
+            'cardUrl' => "/uploads/{$this->photoName}-card.webp",
+        ];
+    }
+
+    public function getPhotoName(): ?string
+    {
+        return $this->photoName;
+    }
+
+    public function setPhotoName(?string $photoName): static
+    {
+        $this->photoName = $photoName;
+
+        return $this;
     }
 
     public function getId(): ?int
