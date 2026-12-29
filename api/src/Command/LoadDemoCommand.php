@@ -95,6 +95,10 @@ final class LoadDemoCommand
         $profile->hasChildren = false;
         $profile->pets = [Pet::Cat];
         $profile->dailyAbsence = AbsenceTime::From4To6Hours;
+        // 50 km: close to the shelter in Lyon, too far from the one in Grenoble
+        $profile->city = 'Villeurbanne';
+        $profile->setLatitude(45.77)->setLongitude(4.88);
+        $profile->searchRadius = 50;
 
         $this->entityManager->persist($profile);
         $this->toValidate[] = $profile;

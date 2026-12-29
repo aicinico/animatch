@@ -87,6 +87,29 @@ class AdopterProfile
     #[ORM\Column(nullable: true, enumType: AbsenceTime::class)]
     public ?AbsenceTime $dailyAbsence = null;
 
+    // Where the search starts. Empty only in the profiles saved before
+    // the location existed: the API always asks for it
+    #[ORM\Column(length: 100, nullable: true)]
+    #[Assert\NotBlank(message: 'Choisissez un lieu dans la liste proposée.')]
+    #[Assert\Length(max: 100)]
+    public ?string $city = null;
+
+    // Bounds: mainland France and Corsica, as for a shelter
+    #[ORM\Column(nullable: true)]
+    #[Assert\NotNull(message: 'Choisissez un lieu dans la liste proposée.')]
+    #[Assert\Range(min: 41, max: 51.5, notInRangeMessage: "Ce lieu n'est pas en France métropolitaine.")]
+    private ?float $latitude = null;
+
+    #[ORM\Column(nullable: true)]
+    #[Assert\NotNull(message: 'Choisissez un lieu dans la liste proposée.')]
+    #[Assert\Range(min: -5.5, max: 10, notInRangeMessage: "Ce lieu n'est pas en France métropolitaine.")]
+    private ?float $longitude = null;
+
+    // In kilometres
+    #[ORM\Column(options: ['default' => 50])]
+    #[Assert\Range(min: 1, max: 200)]
+    public int $searchRadius = 50;
+
     public function __construct(User $user)
     {
         $this->user = $user;
@@ -109,5 +132,30 @@ class AdopterProfile
     public function getUser(): User
     {
         return $this->user;
+    }
+
+    public function getLatitude(): ?float
+    {
+        return $this->latitude;
+    }
+
+    // Rounded to about 1 km: the exact home is never stored
+    public function setLatitude(?float $latitude): static
+    {
+        $this->latitude = null === $latitude ? null : round($latitude, 2);
+
+        return $this;
+    }
+
+    public function getLongitude(): ?float
+    {
+        return $this->longitude;
+    }
+
+    public function setLongitude(?float $longitude): static
+    {
+        $this->longitude = null === $longitude ? null : round($longitude, 2);
+
+        return $this;
     }
 }
