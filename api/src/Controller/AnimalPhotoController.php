@@ -11,18 +11,16 @@ use App\Repository\AdvertiserRepository;
 use App\Repository\AnimalPhotoRepository;
 use App\Repository\AnimalRepository;
 use App\Service\PhotoStorage;
+use App\Service\PhotoUploader;
 use Doctrine\ORM\EntityManagerInterface;
-use Intervention\Image\Exceptions\DecoderException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Component\Validator\Constraints as Assert;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
  * Adds and removes the photos of an animal of the logged-in shelter.
@@ -32,15 +30,13 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[Route('/api/me/animals/{id}/photos', requirements: ['id' => '\d+'])]
 final class AnimalPhotoController extends AbstractController
 {
-    private const FILE_MESSAGE = 'Choisissez une photo de 10 Mo maximum.';
-
     public function __construct(
         private readonly AdvertiserRepository $advertiserRepository,
         private readonly AnimalRepository $animalRepository,
         private readonly AnimalPhotoRepository $photoRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly PhotoStorage $photoStorage,
-        private readonly ValidatorInterface $validator,
+        private readonly PhotoUploader $photoUploader,
         #[Autowire(param: 'app.max_animal_photos')]
         private readonly int $maxPhotos,
     ) {
@@ -54,33 +50,10 @@ final class AnimalPhotoController extends AbstractController
             return $this->error("Le maximum est de {$this->maxPhotos} photos par animal.");
         }
 
-        // No file, or a request above post_max_size (PHP then drops everything)
-        $file = $request->files->get('photo');
-        if (!$file instanceof UploadedFile) {
-            return $this->error(self::FILE_MESSAGE);
-        }
-
-        $violations = $this->validator->validate($file, [
-            new Assert\Image(
-                maxSize: '10M',
-                mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-                // A larger photo would not fit in memory once opened
-                maxPixels: 25_000_000,
-                mimeTypesMessage: 'Choisissez une photo JPEG, PNG ou WebP.',
-                maxSizeMessage: self::FILE_MESSAGE,
-                uploadIniSizeErrorMessage: self::FILE_MESSAGE,
-                sizeNotDetectedMessage: 'Cette photo est illisible.',
-                maxPixelsMessage: 'Cette photo est trop grande : 25 millions de pixels maximum.',
-            ),
-        ]);
-        if (count($violations) > 0) {
-            return $this->error((string) $violations->get(0)->getMessage());
-        }
-
         try {
-            $name = $this->photoStorage->save($file->getPathname());
-        } catch (DecoderException) {
-            return $this->error('Cette photo est illisible.');
+            $name = $this->photoUploader->upload($request);
+        } catch (UnprocessableEntityHttpException $exception) {
+            return $this->error($exception->getMessage());
         }
 
         $this->entityManager->persist(new AnimalPhoto($animal, $name));
