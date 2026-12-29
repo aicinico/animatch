@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Entity\AbsenceTime;
+use App\Entity\AdopterProfile;
 use App\Entity\Advertiser;
 use App\Entity\AdvertiserStatus;
 use App\Entity\Animal;
@@ -12,7 +13,9 @@ use App\Entity\DogCategory;
 use App\Entity\EnergyLevel;
 use App\Entity\HousingType;
 use App\Entity\Identification;
+use App\Entity\LookingFor;
 use App\Entity\OutdoorSpace;
+use App\Entity\Pet;
 use App\Entity\Sex;
 use App\Entity\Size;
 use App\Entity\Species;
@@ -37,7 +40,7 @@ final class LoadDemoCommand
 {
     private const PASSWORD = 'animatch-demo';
 
-    /** @var list<User|Animal> */
+    /** @var list<User|Animal|AdopterProfile> */
     private array $toValidate = [];
 
     public function __construct(
@@ -50,7 +53,7 @@ final class LoadDemoCommand
     public function __invoke(SymfonyStyle $io): int
     {
         $this->createUser('admin@animatch.test', UserRole::Admin);
-        $this->createUser('adoptant@animatch.test', UserRole::Adopter);
+        $this->createAdopter();
 
         $this->createLyonAnimals($this->createLyonShelter());
         $this->createGrenobleAnimals($this->createGrenobleShelter());
@@ -61,7 +64,11 @@ final class LoadDemoCommand
         foreach ($this->toValidate as $entity) {
             $violations = $this->validator->validate($entity);
             foreach ($violations as $violation) {
-                $label = $entity instanceof Animal ? $entity->name : $entity->getEmail();
+                $label = match (true) {
+                    $entity instanceof User => $entity->getEmail(),
+                    $entity instanceof Animal => $entity->name,
+                    default => $entity->firstName,
+                };
                 $io->error("$label, {$violation->getPropertyPath()}: {$violation->getMessage()}");
             }
             if (count($violations) > 0) {
@@ -74,6 +81,23 @@ final class LoadDemoCommand
         $io->success('Demo data loaded. Password of every account: '.self::PASSWORD);
 
         return Command::SUCCESS;
+    }
+
+    // Rejected by some animals (cat at home, no garden), accepted by others
+    private function createAdopter(): void
+    {
+        $profile = new AdopterProfile($this->createUser('adoptant@animatch.test', UserRole::Adopter));
+        $profile->firstName = 'Camille';
+        $profile->adult = true;
+        $profile->lookingFor = LookingFor::Both;
+        $profile->housing = HousingType::Apartment;
+        $profile->outdoor = OutdoorSpace::Balcony;
+        $profile->hasChildren = false;
+        $profile->pets = [Pet::Cat];
+        $profile->dailyAbsence = AbsenceTime::From4To6Hours;
+
+        $this->entityManager->persist($profile);
+        $this->toValidate[] = $profile;
     }
 
     private function createLyonShelter(): Advertiser

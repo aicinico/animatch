@@ -209,14 +209,24 @@ nécessite pas d'accord préalable.
     - [x] Interface : bloc `ScreeningFields` en bas de la fiche
     - Reporté : application des critères aux candidatures (étape 6) ;
       choix de les montrer ou non à l'adoptant (étape 5)
-  - [x] PR 3.6 : données de démonstration
+  - [x] PR 3.6 : données de démonstration (#25)
     - [x] `make load-demo` : efface la base locale, puis lance
       `app:load-demo` (6 comptes, 12 animaux), absente en production
     - [x] Ni Foundry ni DoctrineFixturesBundle ; Foundry réexaminé à
       l'étape 4 bis
     - Reporté : photos libres de droits (début de l'étape 5), animaux
       réservés ou adoptés (quand le statut sera modifiable)
-- [ ] Étapes 4 à 10 : voir `docs/architecture.md` §13
+- [ ] Étape 4 — Profil adoptant
+  - [x] PR 4.1 : API du profil (champs obligatoires)
+    - [x] Entité `AdopterProfile`, liée 1:1 au compte ; mêmes listes de
+      valeurs que les critères de tri d'un animal
+    - [x] `GET` et `PATCH /api/me/profile` : `PATCH` crée le profil la
+      première fois, puis le modifie ; `GET` → 404 avant cela
+    - [x] Animaux déjà présents : une liste, vide si aucun
+  - [ ] PR 4.2 : page « Mon profil »
+  - [ ] PR 4.3 : localisation (GPS ou adresse) et rayon de recherche
+  - [ ] PR 4.4 : champs facultatifs et indice de complétude
+- [ ] Étapes 4 bis à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request (avec son numéro).
 Quand une étape se termine, la cocher ici et dans le `README.md`.
@@ -289,3 +299,8 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
 - PR 3.6 : `make load-demo` deux fois de suite → mêmes données, connexion
   avec chaque compte, `app:load-demo` sur une base déjà remplie → erreur et
   rien d'enregistré, commande absente en production
+- PR 4.1 : `/api/me/profile` sans jeton → 401, compte refuge → 403, profil
+  pas encore rempli → 404 en lecture, premier `PATCH` → profil créé, deuxième
+  → même profil modifié, champ obligatoire absent → 422 et rien d'enregistré,
+  non majeur → 422, recherche d'un chien sans temps d'absence → 422, liste
+  d'animaux vide acceptée mais liste absente refusée, valeur inconnue → 422
