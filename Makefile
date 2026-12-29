@@ -1,4 +1,4 @@
-.PHONY: start-api stop-api test-all test-api test-e2e
+.PHONY: start-api stop-api load-demo test-all test-api test-e2e
 
 # Start the API (Docker containers)
 start-api:
@@ -7,6 +7,13 @@ start-api:
 # Stop the API
 stop-api:
 	cd api && docker compose down
+
+# Erase ALL the local data, then load the demo data
+load-demo: start-api
+	cd api && docker compose exec -T php bin/console doctrine:database:drop --force --if-exists
+	cd api && docker compose exec -T php bin/console doctrine:database:create
+	cd api && docker compose exec -T php bin/console doctrine:migrations:migrate --no-interaction
+	cd api && docker compose exec -T php bin/console app:load-demo
 
 # Run all the tests
 test-all: test-api test-e2e

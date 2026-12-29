@@ -45,7 +45,8 @@ Le projet avance par étapes, chacune livrée en petites pull requests
 - [x] Étape 0 — Socle
 - [x] Étape 1 — Comptes
 - [x] Étape 2 — Refuges et admin
-- [ ] Étapes 3 à 10 — Fonctionnalités
+- [x] Étape 3 — Fiches animaux
+- [ ] Étapes 4 à 10 — Fonctionnalités
 
 ## Installation
 
@@ -104,6 +105,27 @@ Dans Codespaces, ouvrir ces adresses depuis l'onglet **Ports**. Le port 443
 doit être passé en protocole **HTTPS** (clic droit → Change Port Protocol).
 
 Pour arrêter : `make stop-api`.
+
+## Charger les données de démonstration
+
+```bash
+make load-demo
+```
+
+⚠️ Cette commande **efface toutes les données locales**, sans demander
+confirmation, puis crée des refuges et 12 animaux fictifs.
+
+| Compte | Rôle |
+|---|---|
+| `admin@animatch.test` | Administrateur (`https://localhost/admin`) |
+| `lyon@animatch.test` | Refuge validé, 7 animaux |
+| `grenoble@animatch.test` | Refuge validé, 5 animaux |
+| `attente@animatch.test` | Refuge en attente de validation |
+| `refuse@animatch.test` | Refuge refusé, avec un motif |
+| `adoptant@animatch.test` | Adoptant |
+
+Mot de passe de tous les comptes : `animatch-demo`. Il est public : ces comptes
+n'existent qu'en développement.
 
 ## Lancer les tests
 
