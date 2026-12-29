@@ -4,6 +4,7 @@ import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
 import HomePage from '@/pages/HomePage';
 import LoginPage from '@/pages/LoginPage';
 import MyAnimalsPage from '@/pages/MyAnimalsPage';
+import MyProfilePage from '@/pages/MyProfilePage';
 import MyShelterPage from '@/pages/MyShelterPage';
 import RegisterPage from '@/pages/RegisterPage';
 import ResetPasswordPage from '@/pages/ResetPasswordPage';
@@ -15,6 +16,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/inscription" element={<RegisterPage />} />
       <Route path="/connexion" element={<LoginPage />} />
+      <Route path="/mon-profil" element={<MyProfilePage />} />
       <Route path="/mon-refuge" element={<MyShelterPage />} />
       <Route path="/mes-animaux" element={<MyAnimalsPage />} />
       <Route path="/mes-animaux/nouveau" element={<AnimalPage />} />
