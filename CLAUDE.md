@@ -217,13 +217,18 @@ nécessite pas d'accord préalable.
     - Reporté : photos libres de droits (début de l'étape 5), animaux
       réservés ou adoptés (quand le statut sera modifiable)
 - [ ] Étape 4 — Profil adoptant
-  - [x] PR 4.1 : API du profil (champs obligatoires)
+  - [x] PR 4.1 : API du profil (champs obligatoires) (#26)
     - [x] Entité `AdopterProfile`, liée 1:1 au compte ; mêmes listes de
       valeurs que les critères de tri d'un animal
     - [x] `GET` et `PATCH /api/me/profile` : `PATCH` crée le profil la
       première fois, puis le modifie ; `GET` → 404 avant cela
     - [x] Animaux déjà présents : une liste, vide si aucun
-  - [ ] PR 4.2 : page « Mon profil »
+  - [x] PR 4.2 : page « Mon profil »
+    - [x] Page `/mon-profil` (création et modification), encart sur
+      l'accueil d'un adoptant (`AdopterStatus`)
+    - [x] Animaux déjà présents : case « Aucun » à l'écran, liste vide
+      envoyée à l'API
+    - Reporté à l'étape 5 : bloquer le swipe tant que le profil est vide
   - [ ] PR 4.3 : localisation (GPS ou adresse) et rayon de recherche
   - [ ] PR 4.4 : champs facultatifs et indice de complétude
 - [ ] Étapes 4 bis à 10 : voir `docs/architecture.md` §13
@@ -304,3 +309,8 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   → même profil modifié, champ obligatoire absent → 422 et rien d'enregistré,
   non majeur → 422, recherche d'un chien sans temps d'absence → 422, liste
   d'animaux vide acceptée mais liste absente refusée, valeur inconnue → 422
+- PR 4.2 : premier remplissage puis modification du profil, formulaire
+  prérempli à l'identique (« Aucun » recoché si la liste est vide), champs
+  oubliés → messages en français, temps d'absence affiché seulement pour qui
+  cherche un chien et effacé en passant à « Un chat », compte refuge ou panne
+  → pas de formulaire, encart de l'accueil avant et après remplissage
