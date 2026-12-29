@@ -8,6 +8,11 @@ export type Profile = {
   hasChildren: boolean;
   pets: ('CAT' | 'DOG' | 'OTHER')[];
   dailyAbsence?: 'UNDER_4H' | 'FROM_4H_TO_6H' | 'FROM_6H_TO_8H' | 'OVER_8H';
+  // Absent from the profiles saved before the location existed
+  city?: string;
+  latitude?: number;
+  longitude?: number;
+  searchRadius: number; // in kilometres
 };
 
 // What the form holds. An empty text = not answered yet
@@ -20,6 +25,10 @@ export type ProfileFormValues = {
   hasChildren: '' | 'yes' | 'no';
   pets: string[]; // the checked boxes, "NONE" included
   dailyAbsence: string;
+  city: string;
+  latitude: number | null; // null = no place chosen
+  longitude: number | null;
+  searchRadius: string;
 };
 
 export const EMPTY_PROFILE: ProfileFormValues = {
@@ -31,6 +40,10 @@ export const EMPTY_PROFILE: ProfileFormValues = {
   hasChildren: '',
   pets: [],
   dailyAbsence: '',
+  city: '',
+  latitude: null,
+  longitude: null,
+  searchRadius: '50',
 };
 
 // API -> form
@@ -44,6 +57,10 @@ export function toFormValues(profile: Profile): ProfileFormValues {
     hasChildren: profile.hasChildren ? 'yes' : 'no',
     pets: profile.pets.length > 0 ? profile.pets : ['NONE'],
     dailyAbsence: profile.dailyAbsence ?? '',
+    city: profile.city ?? '',
+    latitude: profile.latitude ?? null,
+    longitude: profile.longitude ?? null,
+    searchRadius: String(profile.searchRadius),
   };
 }
 
@@ -56,5 +73,6 @@ export function toPayload(values: ProfileFormValues) {
     pets: values.pets.filter((pet) => pet !== 'NONE'),
     // Only asked to those looking for a dog
     dailyAbsence: values.lookingFor === 'CAT' ? null : values.dailyAbsence,
+    searchRadius: Number(values.searchRadius),
   };
 }

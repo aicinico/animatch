@@ -28,15 +28,16 @@ export type Violation = {
   message: string;
 };
 
-// Shows each API error under its field
+// Shows each API error under its field.
+// locationField: where a missing or wrong point is fixed
 export function showViolations<T extends FieldValues>(
   violations: Violation[],
   setError: UseFormSetError<T>,
+  locationField = 'street',
 ) {
   for (const { propertyPath, message } of violations) {
-    // A missing or wrong point is fixed in the address field
     const field = ['latitude', 'longitude'].includes(propertyPath)
-      ? 'street'
+      ? locationField
       : propertyPath;
     setError(field as Path<T>, { message });
   }
