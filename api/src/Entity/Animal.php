@@ -149,6 +149,30 @@ class Animal
     #[ORM\Column(nullable: true, enumType: DogCategory::class)]
     public ?DogCategory $dogCategory = null;
 
+    // Screening criteria, down to $maxAbsence: an application that breaks one
+    // is rejected automatically
+
+    // None = no requirement
+    #[ORM\Column(enumType: OutdoorSpace::class, options: ['default' => 'NONE'])]
+    public OutdoorSpace $requiredOutdoor = OutdoorSpace::None;
+
+    // null = both are accepted
+    #[ORM\Column(nullable: true, enumType: HousingType::class)]
+    public ?HousingType $requiredHousing = null;
+
+    #[ORM\Column(options: ['default' => false])]
+    public bool $rejectChildren = false;
+
+    #[ORM\Column(options: ['default' => false])]
+    public bool $rejectCats = false;
+
+    #[ORM\Column(options: ['default' => false])]
+    public bool $rejectDogs = false;
+
+    // Dogs only. null = no limit
+    #[ORM\Column(nullable: true, enumType: AbsenceTime::class)]
+    public ?AbsenceTime $maxAbsence = null;
+
     /**
      * Oldest first: the first one is the main photo.
      *
@@ -191,6 +215,7 @@ class Animal
         $this->walksOnLeash = null;
         $this->canStayAlone = null;
         $this->dogCategory = null;
+        $this->maxAbsence = null;
     }
 
     public function getId(): ?int
