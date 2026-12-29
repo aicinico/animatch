@@ -216,7 +216,7 @@ nécessite pas d'accord préalable.
       l'étape 4 bis
     - Reporté : photos libres de droits (début de l'étape 5), animaux
       réservés ou adoptés (quand le statut sera modifiable)
-- [ ] Étape 4 — Profil adoptant
+- [x] Étape 4 — Profil adoptant
   - [x] PR 4.1 : API du profil (champs obligatoires) (#26)
     - [x] Entité `AdopterProfile`, liée 1:1 au compte ; mêmes listes de
       valeurs que les critères de tri d'un animal
@@ -229,13 +229,20 @@ nécessite pas d'accord préalable.
     - [x] Animaux déjà présents : case « Aucun » à l'écran, liste vide
       envoyée à l'API
     - Reporté à l'étape 5 : bloquer le swipe tant que le profil est vide
-  - [x] PR 4.3 : localisation (GPS ou adresse) et rayon de recherche
+  - [x] PR 4.3 : localisation (GPS ou adresse) et rayon de recherche (#28)
     - [x] Ville, latitude, longitude et rayon (50 km par défaut) dans
       `AdopterProfile` ; point arrondi à 1 km environ par le serveur
     - [x] Interface : `LocationField` (suggestions de l'IGN ou bouton
       « Utiliser ma position »)
     - Reporté : curseur pour le rayon (étape 10)
-  - [ ] PR 4.4 : champs facultatifs et indice de complétude
+  - [x] PR 4.4 : champs facultatifs et indice de complétude
+    - [x] Expérience et présentation (textes libres), photo de profil
+      (`POST` et `DELETE /api/me/profile/photo`, mêmes règles que les
+      photos d'animaux grâce à `PhotoUploader`)
+    - [x] Indice calculé par l'API : 60 % au départ, photo 20 %,
+      expérience 10 %, présentation 10 % ; barre sur l'accueil
+    - À décider avant un pilote : photo visible sans connexion par qui
+      possède son adresse (nom aléatoire impossible à deviner)
 - [ ] Étapes 4 bis à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request (avec son numéro).
@@ -324,3 +331,9 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   sans choisir dans la liste → message et rien d'envoyé, position GPS
   acceptée → ville affichée, position refusée → message, IGN injoignable →
   « Ma position »
+- PR 4.4 : indice à 60, 70, 80, 90 et 100 % selon les champs remplis, texte
+  fait d'espaces non compté, indice et photo envoyés par le client dans le
+  `PATCH` ignorés, photo sans jeton → 401, compte refuge → 403, profil pas
+  encore rempli → 404, photo remplacée ou supprimée → anciens fichiers
+  effacés du disque, faux JPEG → 422, photos d'animaux toujours acceptées
+  et refusées comme avant
