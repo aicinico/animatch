@@ -3,6 +3,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router';
 import AnimalPhotos from '@/components/AnimalPhotos';
 import DogFields from '@/components/DogFields';
+import ScreeningFields from '@/components/ScreeningFields';
 import SelectField from '@/components/SelectField';
 import TextField from '@/components/TextField';
 import { Button } from '@/components/ui/button';
@@ -274,6 +275,8 @@ function AnimalPage() {
               error={errors.fosterCare?.message}
               {...register('fosterCare')}
             />
+
+            <ScreeningFields />
 
             {errors.root && (
               <p role="alert" className="text-sm text-destructive">

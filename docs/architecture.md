@@ -200,7 +200,7 @@ reste possible plus tard.
 | Annonceur (refuge) | `Advertiser`, de type `SHELTER` (seul type du POC) |
 | Animal | `Animal` |
 | Photo d'animal | `AnimalPhoto` |
-| Critères de tri automatique | `ScreeningCriteria` (intégré à `Animal`) |
+| Critères de tri automatique | Champs de `Animal` (`requiredOutdoor`, `requiredHousing`, `rejectChildren`, `rejectCats`, `rejectDogs`, `maxAbsence`) |
 | Swipe | `Swipe` |
 | Candidature | `Application` |
 | Conversation | `Conversation` |
@@ -246,7 +246,7 @@ Un `User` a soit un `AdopterProfile`, soit un `Advertiser`, soit aucun des deux 
 - *Communs* : nom, espèce, date de naissance (éventuellement approximative), sexe, race ou apparence, description, stérilisé, vacciné, identifié, ententes (chats, chiens, enfants), besoins particuliers, frais d'adoption, mention de famille d'accueil.
 - *Chiens* : gabarit, niveau d'énergie, niveau d'éducation, capacité à rester seul, catégorie (aucune / 1re / 2e).
 - *Statut* : `AVAILABLE` / `RESERVED` / `ADOPTED`. Une réservation ou une adoption renvoie vers la candidature de l'adoptant désigné, ou porte la mention « hors Animatch ».
-- *Critères de tri automatique* (`ScreeningCriteria`) : extérieur exigé, types de logement acceptés, refus des foyers avec enfants / chats / chiens, temps d'absence maximum.
+- *Critères de tri automatique* : extérieur exigé, types de logement acceptés, refus des foyers avec enfants / chats / chiens, temps d'absence maximum (chiens). Ce sont de simples champs de `Animal` : un objet à part compliquerait la modification partielle (`PATCH`) et l'affichage des erreurs.
 - Un animal adopté est **masqué, jamais supprimé** : les conversations doivent toujours afficher son nom et sa photo.
 
 **`AnimalPhoto`**

@@ -193,7 +193,7 @@ nécessite pas d'accord préalable.
     - [x] Interface : bloc `DogFields`, affiché si l'espèce est « Chien »
     - À vérifier avant un pilote : règles de cession des chiens de
       1re catégorie
-  - [x] PR 3.4 : photos
+  - [x] PR 3.4 : photos (#23)
     - [x] `POST /api/me/animals/{id}/photos` et `DELETE
       /api/me/animals/{id}/photos/{photoId}` ; 6 photos et 10 Mo maximum
     - [x] Deux fichiers WebP par photo (carte 1080 px, miniature 300 px),
@@ -203,7 +203,12 @@ nécessite pas d'accord préalable.
       enregistrés tout de suite), miniature dans la liste ; après une
       création, le refuge arrive sur la fiche pour ajouter les photos
     - Reporté : choix de l'ordre (la première photo est la principale)
-  - [ ] PR 3.5 : critères de tri
+  - [x] PR 3.5 : critères de tri
+    - [x] Six champs dans `Animal` (extérieur, logement, enfants, chats,
+      chiens, absence maximum pour un chien) ; aucun critère par défaut
+    - [x] Interface : bloc `ScreeningFields` en bas de la fiche
+    - Reporté : application des critères aux candidatures (étape 6) ;
+      choix de les montrer ou non à l'adoptant (étape 5)
   - [ ] PR 3.6 : données de démonstration
 - [ ] Étapes 4 à 10 : voir `docs/architecture.md` §13
 
@@ -271,3 +276,7 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   supprimés du disque avec la photo ; dans l'interface : ajout de plusieurs
   photos, photo refusée nommée et suivantes non envoyées, annulation de la
   suppression, miniature dans la liste
+- PR 3.5 : animal créé sans critère → aucune exigence, critères enregistrés
+  puis réaffichés à l'identique, valeur inconnue → 422, absence maximum
+  effacée pour un chat, critère « Absence maximum » affiché seulement pour
+  un chien, critère retiré → bien effacé

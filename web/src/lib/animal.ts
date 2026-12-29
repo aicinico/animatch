@@ -33,6 +33,14 @@ export type Animal = {
   walksOnLeash?: boolean | null;
   canStayAlone?: boolean | null;
   dogCategory?: 'NONE' | 'FIRST' | 'SECOND' | null;
+  // Screening criteria (maxAbsence: dogs only)
+  requiredOutdoor: 'NONE' | 'BALCONY' | 'GARDEN';
+  requiredHousing?: 'APARTMENT' | 'HOUSE' | null;
+  rejectChildren: boolean;
+  rejectCats: boolean;
+  rejectDogs: boolean;
+  maxAbsence?:
+    'UNDER_4H' | 'FROM_4H_TO_6H' | 'FROM_6H_TO_8H' | 'OVER_8H' | null;
   // The first one is the main photo
   photos: AnimalPhoto[];
 };
@@ -65,6 +73,12 @@ export type AnimalFormValues = {
   walksOnLeash: Answer;
   canStayAlone: Answer;
   dogCategory: string;
+  requiredOutdoor: string;
+  requiredHousing: string;
+  rejectChildren: boolean;
+  rejectCats: boolean;
+  rejectDogs: boolean;
+  maxAbsence: string;
 };
 
 export const SPECIES_LABELS = { CAT: 'Chat', DOG: 'Chien' };
@@ -109,6 +123,12 @@ export function toFormValues(animal?: Animal): AnimalFormValues {
     walksOnLeash: toAnswer(animal?.walksOnLeash),
     canStayAlone: toAnswer(animal?.canStayAlone),
     dogCategory: animal?.dogCategory ?? '',
+    requiredOutdoor: animal?.requiredOutdoor ?? 'NONE',
+    requiredHousing: animal?.requiredHousing ?? '',
+    rejectChildren: animal?.rejectChildren ?? false,
+    rejectCats: animal?.rejectCats ?? false,
+    rejectDogs: animal?.rejectDogs ?? false,
+    maxAbsence: animal?.maxAbsence ?? '',
   };
 }
 
@@ -131,6 +151,9 @@ export function toPayload(values: AnimalFormValues) {
     walksOnLeash: fromAnswer(values.walksOnLeash),
     canStayAlone: fromAnswer(values.canStayAlone),
     dogCategory: values.dogCategory || null,
+    maxAbsence: values.maxAbsence || null,
+    // For both species
+    requiredHousing: values.requiredHousing || null,
   };
 }
 
