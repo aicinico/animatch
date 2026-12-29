@@ -173,7 +173,7 @@ nécessite pas d'accord préalable.
     - [x] Interface : statut du refuge sur l'accueil, page `/mon-refuge`,
       champs communs avec l'inscription (`ShelterFields`)
     - Reporté : modification de la fiche par un refuge validé
-- [ ] Étape 3 — Fiches animaux
+- [x] Étape 3 — Fiches animaux
   - [x] PR 3.1 : API des fiches animaux (champs communs) (#20)
     - [x] Entité `Animal`, liée à la fiche du refuge ; ententes à trois
       réponses (oui, non, inconnu)
@@ -203,13 +203,19 @@ nécessite pas d'accord préalable.
       enregistrés tout de suite), miniature dans la liste ; après une
       création, le refuge arrive sur la fiche pour ajouter les photos
     - Reporté : choix de l'ordre (la première photo est la principale)
-  - [x] PR 3.5 : critères de tri
+  - [x] PR 3.5 : critères de tri (#24)
     - [x] Six champs dans `Animal` (extérieur, logement, enfants, chats,
       chiens, absence maximum pour un chien) ; aucun critère par défaut
     - [x] Interface : bloc `ScreeningFields` en bas de la fiche
     - Reporté : application des critères aux candidatures (étape 6) ;
       choix de les montrer ou non à l'adoptant (étape 5)
-  - [ ] PR 3.6 : données de démonstration
+  - [x] PR 3.6 : données de démonstration
+    - [x] `make load-demo` : efface la base locale, puis lance
+      `app:load-demo` (6 comptes, 12 animaux), absente en production
+    - [x] Ni Foundry ni DoctrineFixturesBundle ; Foundry réexaminé à
+      l'étape 4 bis
+    - Reporté : photos libres de droits (début de l'étape 5), animaux
+      réservés ou adoptés (quand le statut sera modifiable)
 - [ ] Étapes 4 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request (avec son numéro).
@@ -280,3 +286,6 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   puis réaffichés à l'identique, valeur inconnue → 422, absence maximum
   effacée pour un chat, critère « Absence maximum » affiché seulement pour
   un chien, critère retiré → bien effacé
+- PR 3.6 : `make load-demo` deux fois de suite → mêmes données, connexion
+  avec chaque compte, `app:load-demo` sur une base déjà remplie → erreur et
+  rien d'enregistré, commande absente en production

@@ -166,7 +166,7 @@ reste possible plus tard.
 | Redimensionnement et conversion des photos | **Intervention Image** (remplace VichUploaderBundle et LiipImagineBundle, décision du 28/12/2026 : l'original n'est pas conservé) |
 | Abstraction du stockage | **Flysystem** |
 | Espace admin | **EasyAdmin** |
-| Jeux de données (tests et démo) | **Foundry** + **DoctrineFixturesBundle** |
+| Jeu de données de démo | Commande **`app:load-demo`** (remplace Foundry et DoctrineFixturesBundle, décision du 29/12/2026 : les fiches sont écrites à la main, un outil n'apportait rien) |
 | Qualité | **PHPStan**, **PHP-CS-Fixer** |
 
 ### 9.1 Géolocalisation
@@ -309,7 +309,7 @@ Pour éviter que deux informations se contredisent, ces données sont **calculé
 - **Claude écrit les tests**, y compris ceux de bout en bout. Nicolas en écrit quand il le souhaite, avec l'aide de Claude.
 - **Conventions Playwright** (celles de Nicolas) : **Page Object Model**, **fixtures personnalisées**, **organisation par fonctionnalité**.
 - **Isolation des tests d'API** : chaque test s'exécute dans une transaction annulée à la fin (DAMA DoctrineTestBundle).
-- **Jeux de données** : les fabriques Foundry servent à la fois aux tests et à la démo.
+- **Jeux de données** : la démo a sa propre commande (`app:load-demo`). Pour les tests, l'intérêt de **Foundry** sera réexaminé à l'étape 4 bis.
 
 ### 11.3 Intégration continue
 
