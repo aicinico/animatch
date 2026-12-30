@@ -43,6 +43,11 @@ function AdopterStatus() {
           {completeness < 100 && (
             <p>Complétez-le pour augmenter vos chances d'adopter.</p>
           )}
+          <p>
+            <Link to="/decouvrir" className="underline">
+              Découvrir les animaux
+            </Link>
+          </p>
         </>
       )}
       <Link to="/mon-profil" className="underline">
