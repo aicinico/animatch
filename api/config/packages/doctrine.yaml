@@ -20,6 +20,12 @@ doctrine:
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
+        # PostGIS functions used in our queries, unknown to Doctrine by default
+        dql:
+            string_functions:
+                ST_DWithin: Jsor\Doctrine\PostGIS\Functions\ST_DWithin
+                ST_Distance: Jsor\Doctrine\PostGIS\Functions\ST_Distance
+                ST_GeographyFromText: Jsor\Doctrine\PostGIS\Functions\ST_GeographyFromText
         mappings:
             App:
                 type: attribute
