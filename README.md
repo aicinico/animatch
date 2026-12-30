@@ -47,7 +47,9 @@ Le projet avance par étapes, chacune livrée en petites pull requests
 - [x] Étape 2 — Refuges et admin
 - [x] Étape 3 — Fiches animaux
 - [x] Étape 4 — Profil adoptant
-- [ ] Étapes 4 bis à 10 — Tests de rattrapage et fonctionnalités
+- [ ] Étape 4 bis — Tests de rattrapage (reportée)
+- [ ] Étape 5 — Découverte et swipe (en cours)
+- [ ] Étapes 6 à 10 — Candidatures, messagerie, notifications…
 
 ## Installation
 

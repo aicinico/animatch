@@ -69,8 +69,8 @@ nécessite pas d'accord préalable.
 - Code en anglais ; interface, documentation et pull requests en français.
 - Une branche et une pull request par fonctionnalité ; Conventional Commits.
 - Dépôt public : **ne jamais commiter de secret** (utiliser `.env.local`).
-- Tests : **reportés** (décision du 27/11/2026) — on construit d'abord
-  l'appli ; on en reparle à la fin de l'étape 4 (ou 5). D'ici là, on
+- Tests : **reportés** (décisions du 27/11 et du 29/12/2026) — on construit
+  d'abord l'appli ; c'est Nicolas qui dira quand s'y mettre. D'ici là, on
   n'écrit pas de nouveaux tests ; ceux qui existent
   restent en place et tournent en CI. À chaque PR, ajouter ses points
   critiques à la liste « À tester plus tard ». Au moment de s'y mettre : pas
@@ -158,7 +158,7 @@ nécessite pas d'accord préalable.
       (appelée depuis le navigateur), le clic remplit l'adresse et garde
       le point ; le point est oublié si l'adresse est retouchée
     - Reporté : navigation au clavier dans la liste (Combobox, étape 10),
-      index spatial (étape 5), outre-mer
+      index spatial (étape 10), outre-mer
   - [x] PR 2.3 : espace admin (validation, refus avec motif) (#18)
     - [x] EasyAdmin sur `/admin` : liste des refuges, seuls le statut et le
       motif de refus sont modifiables ; motif obligatoire en cas de refus
@@ -208,7 +208,7 @@ nécessite pas d'accord préalable.
       chiens, absence maximum pour un chien) ; aucun critère par défaut
     - [x] Interface : bloc `ScreeningFields` en bas de la fiche
     - Reporté : application des critères aux candidatures (étape 6) ;
-      choix de les montrer ou non à l'adoptant (étape 5)
+      choix de les montrer ou non à l'adoptant (PR 5.1 : non)
   - [x] PR 3.6 : données de démonstration (#25)
     - [x] `make load-demo` : efface la base locale, puis lance
       `app:load-demo` (6 comptes, 12 animaux), absente en production
@@ -235,7 +235,7 @@ nécessite pas d'accord préalable.
     - [x] Interface : `LocationField` (suggestions de l'IGN ou bouton
       « Utiliser ma position »)
     - Reporté : curseur pour le rayon (étape 10)
-  - [x] PR 4.4 : champs facultatifs et indice de complétude
+  - [x] PR 4.4 : champs facultatifs et indice de complétude (#29)
     - [x] Expérience et présentation (textes libres), photo de profil
       (`POST` et `DELETE /api/me/profile/photo`, mêmes règles que les
       photos d'animaux grâce à `PhotoUploader`)
@@ -243,7 +243,22 @@ nécessite pas d'accord préalable.
       expérience 10 %, présentation 10 % ; barre sur l'accueil
     - À décider avant un pilote : photo visible sans connexion par qui
       possède son adresse (nom aléatoire impossible à deviner)
-- [ ] Étapes 4 bis à 10 : voir `docs/architecture.md` §13
+- [ ] Étape 4 bis — Tests de rattrapage : reportée (décision du 29/12/2026),
+  Nicolas dira quand la faire
+- [ ] Étape 5 — Découverte et swipe
+  - [x] PR 5.1 : API de découverte
+    - [x] `GET /api/me/discovery` (adoptant) : animaux disponibles des
+      refuges validés, de l'espèce recherchée et dans le rayon, les plus
+      proches d'abord, 20 au maximum ; profil ou lieu absent → 409
+    - [x] Distance calculée par PostGIS (`ST_DWithin`, `ST_Distance`,
+      déclarées dans `doctrine.yaml`)
+    - [x] Critères de tri jamais renvoyés à l'adoptant
+    - Reporté : animaux sans photo exclus (PR 5.2), index spatial
+      (étape 10, à mesurer avec Artillery)
+  - [ ] PR 5.2 : écran avec les cartes, photos de démonstration
+  - [ ] PR 5.3 : like et refus avec des boutons, règle de réapparition
+  - [ ] PR 5.4 : geste de swipe animé
+- [ ] Étapes 6 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request (avec son numéro).
 Quand une étape se termine, la cocher ici et dans le `README.md`.
@@ -337,3 +352,8 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   encore rempli → 404, photo remplacée ou supprimée → anciens fichiers
   effacés du disque, faux JPEG → 422, photos d'animaux toujours acceptées
   et refusées comme avant
+- PR 5.1 : `/api/me/discovery` sans jeton → 401, compte refuge → 403, profil
+  ou lieu absent → 409, animal hors du rayon, réservé, d'une autre espèce ou
+  d'un refuge non validé → absent, les plus proches d'abord, distance juste
+  (latitude et longitude non inversées), 20 animaux au maximum, critères de
+  tri absents de la réponse

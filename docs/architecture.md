@@ -1,6 +1,6 @@
 # Animatch — Architecture technique
 
-> Dernière mise à jour : 11 novembre 2026
+> Dernière mise à jour : 30 décembre 2026
 > Statut : choix techniques du POC, validés
 > Voir aussi : [cadrage.md](cadrage.md) pour le cadrage métier
 
@@ -173,7 +173,7 @@ reste possible plus tard.
 
 - **Refuge** : son adresse est géocodée (convertie en coordonnées) via la **Géoplateforme de l'IGN**, gratuite et sans clé, avec autocomplétion à la saisie.
 - **Adoptant** : il choisit à tout moment entre sa **position GPS** (API de géolocalisation du navigateur, avec son autorisation) et une **adresse, ville ou code postal** saisi, géocodé avec le même service.
-- **Recherche** : une requête PostGIS sélectionne les refuges situés dans le rayon de l'adoptant.
+- **Recherche** : une requête PostGIS sélectionne les refuges situés dans le rayon de l'adoptant, du plus proche au plus éloigné. Pas d'index spatial pour l'instant : il sera ajouté à l'étape 10, en mesurant son effet avec Artillery.
 
 ### 9.2 Photos
 
@@ -303,9 +303,9 @@ Pour éviter que deux informations se contredisent, ces données sont **calculé
 
 - **On cible les zones critiques**, sans seuil de couverture global : règles métier, droits d'accès, cycle de vie.
 - **Pas de TDD** : les tests sont écrits après le code, pas avant.
-- **Tests reportés** (décision du 27/11/2026) : pendant les étapes 1 à 4, on
-  n'écrit pas de nouveaux tests, pour avancer sur l'appli. On les rattrape à
-  l'étape 4 bis.
+- **Tests reportés** (décisions du 27/11 et du 29/12/2026) : on n'écrit pas de
+  nouveaux tests tant que l'appli n'est pas vraiment fonctionnelle. On les
+  rattrape à l'étape 4 bis, dont Nicolas choisira le moment.
 - **Claude écrit les tests**, y compris ceux de bout en bout. Nicolas en écrit quand il le souhaite, avec l'aide de Claude.
 - **Conventions Playwright** (celles de Nicolas) : **Page Object Model**, **fixtures personnalisées**, **organisation par fonctionnalité**.
 - **Isolation des tests d'API** : chaque test s'exécute dans une transaction annulée à la fin (DAMA DoctrineTestBundle).
@@ -352,7 +352,7 @@ On commence par un **squelette qui marche** (la chaîne complète sur une foncti
 | **2** | Refuges et admin | Inscription d'un refuge, géocodage, espace admin (validation, refus avec motif) |
 | **3** | Fiches animaux | Création et modification, photos (envoi et redimensionnement), critères de tri. Premières données de démonstration. |
 | **4** | Profil adoptant | Champs, indice de complétude, localisation GPS ou adresse, rayon |
-| **4 bis** | Tests de rattrapage | Tests des étapes 1 à 4, à partir de la liste « À tester plus tard » de `CLAUDE.md` : PHPUnit, Bruno, Playwright, en priorité les droits d'accès et les règles métier. On décide ensuite si les tests reprennent au fil de l'eau. |
+| **4 bis** | Tests de rattrapage | **Reportée** (décision du 29/12/2026), à placer quand l'appli sera fonctionnelle. Tests des étapes déjà livrées, à partir de la liste « À tester plus tard » de `CLAUDE.md` : PHPUnit, Bruno, Playwright, en priorité les droits d'accès et les règles métier. On décide ensuite si les tests reprennent au fil de l'eau. |
 | **5** | Découverte et swipe | Recherche par distance, pile de cartes, swipe animé, règle de réapparition |
 | **6** | Candidatures et match | Critères automatiques, acceptation automatique, grille côté refuge, « Mes likes », retrait d'un like |
 | **7** | Messagerie | Conversations, messages texte et photo, lecture seule déduite, rétractation, badge non lu |
