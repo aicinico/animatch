@@ -8,11 +8,12 @@ start-api:
 stop-api:
 	cd api && docker compose down
 
-# Erase ALL the local data, then load the demo data
+# Erase ALL the local data and photos, then load the demo data
 load-demo: start-api
 	cd api && docker compose exec -T php bin/console doctrine:database:drop --force --if-exists
 	cd api && docker compose exec -T php bin/console doctrine:database:create
 	cd api && docker compose exec -T php bin/console doctrine:migrations:migrate --no-interaction
+	cd api && docker compose exec -T php sh -c 'rm -f public/uploads/*.webp'
 	cd api && docker compose exec -T php bin/console app:load-demo
 
 # Run all the tests
