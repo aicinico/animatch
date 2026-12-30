@@ -214,8 +214,8 @@ nécessite pas d'accord préalable.
       `app:load-demo` (6 comptes, 12 animaux), absente en production
     - [x] Ni Foundry ni DoctrineFixturesBundle ; Foundry réexaminé à
       l'étape 4 bis
-    - Reporté : photos libres de droits (début de l'étape 5), animaux
-      réservés ou adoptés (quand le statut sera modifiable)
+    - Reporté : animaux réservés ou adoptés (quand le statut sera
+      modifiable)
 - [x] Étape 4 — Profil adoptant
   - [x] PR 4.1 : API du profil (champs obligatoires) (#26)
     - [x] Entité `AdopterProfile`, liée 1:1 au compte ; mêmes listes de
@@ -246,18 +246,26 @@ nécessite pas d'accord préalable.
 - [ ] Étape 4 bis — Tests de rattrapage : reportée (décision du 29/12/2026),
   Nicolas dira quand la faire
 - [ ] Étape 5 — Découverte et swipe
-  - [x] PR 5.1 : API de découverte
+  - [x] PR 5.1 : API de découverte (#30)
     - [x] `GET /api/me/discovery` (adoptant) : animaux disponibles des
       refuges validés, de l'espèce recherchée et dans le rayon, les plus
       proches d'abord, 20 au maximum ; profil ou lieu absent → 409
     - [x] Distance calculée par PostGIS (`ST_DWithin`, `ST_Distance`,
       déclarées dans `doctrine.yaml`)
     - [x] Critères de tri jamais renvoyés à l'adoptant
-    - Reporté : animaux sans photo exclus (PR 5.2), index spatial
-      (étape 10, à mesurer avec Artillery)
-  - [ ] PR 5.2 : écran avec les cartes, photos de démonstration
-  - [ ] PR 5.3 : like et refus avec des boutons, règle de réapparition
-  - [ ] PR 5.4 : geste de swipe animé
+    - Reporté : index spatial (étape 10, à mesurer avec Artillery)
+  - [x] PR 5.2 : écran avec les cartes, photos de démonstration
+    - [x] Page `/decouvrir` : une carte à la fois (`AnimalCard`), lien vers
+      « Mon profil » si le profil est vide, message quand il n'y a plus
+      d'animaux ; lien sur l'accueil d'un adoptant
+    - [x] Bouton « Animal suivant », provisoire (remplacé à la PR 5.4)
+    - [x] Animaux sans photo exclus par l'API
+    - [x] 12 photos CC0 dans `api/demo/photos/` (auteurs dans
+      `CREDITS.md`) ; `make load-demo` vide aussi `api/public/uploads/`
+  - [ ] PR 5.3 : fiche détaillée (ententes, santé, frais, éducation),
+    avec la mention légale des chiens catégorisés
+  - [ ] PR 5.4 : like et refus avec des boutons, règle de réapparition
+  - [ ] PR 5.5 : geste de swipe animé
 - [ ] Étapes 6 à 10 : voir `docs/architecture.md` §13
 
 Tenir cette section à jour à la fin de chaque pull request (avec son numéro).
@@ -357,3 +365,8 @@ Quand une étape se termine, la cocher ici et dans le `README.md`.
   d'un refuge non validé → absent, les plus proches d'abord, distance juste
   (latitude et longitude non inversées), 20 animaux au maximum, critères de
   tri absents de la réponse
+- PR 5.2 : animal sans photo absent de la découverte, une carte à la fois
+  jusqu'au message de fin, retour à la première photo en changeant d'animal,
+  boutons de photo affichés seulement s'il y en a plusieurs, profil ou lieu
+  absent → lien vers « Mon profil », compte refuge ou visiteur → message
+  d'erreur, une photo par animal après `make load-demo`

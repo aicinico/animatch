@@ -116,7 +116,8 @@ make load-demo
 ```
 
 ⚠️ Cette commande **efface toutes les données locales**, sans demander
-confirmation, puis crée des refuges et 12 animaux fictifs.
+confirmation, puis crée des refuges et 12 animaux fictifs. Les photos sont
+libres de droits ([auteurs](api/demo/photos/CREDITS.md)).
 
 | Compte | Rôle |
 |---|---|
