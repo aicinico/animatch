@@ -9,6 +9,7 @@ use App\Entity\AdopterProfile;
 use App\Entity\Advertiser;
 use App\Entity\AdvertiserStatus;
 use App\Entity\Animal;
+use App\Entity\AnimalPhoto;
 use App\Entity\DogCategory;
 use App\Entity\EnergyLevel;
 use App\Entity\HousingType;
@@ -21,10 +22,12 @@ use App\Entity\Size;
 use App\Entity\Species;
 use App\Entity\User;
 use App\Entity\UserRole;
+use App\Service\PhotoStorage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\When;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -47,6 +50,9 @@ final class LoadDemoCommand
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly ValidatorInterface $validator,
         private readonly EntityManagerInterface $entityManager,
+        private readonly PhotoStorage $photoStorage,
+        #[Autowire('%kernel.project_dir%/demo/photos')]
+        private readonly string $photosDirectory,
     ) {
     }
 
@@ -76,11 +82,27 @@ final class LoadDemoCommand
             }
         }
 
+        // After the checks: files are written right away, unlike the database
+        $this->addPhotos();
+
         $this->entityManager->flush(); // everything is saved together, or nothing
 
         $io->success('Demo data loaded. Password of every account: '.self::PASSWORD);
 
         return Command::SUCCESS;
+    }
+
+    // One photo per animal, handled like one sent by a shelter
+    private function addPhotos(): void
+    {
+        foreach ($this->toValidate as $entity) {
+            if ($entity instanceof Animal) {
+                // "Félix" -> felix.jpg
+                $file = strtolower(strtr($entity->name, ['é' => 'e'])).'.jpg';
+                $photoName = $this->photoStorage->save("{$this->photosDirectory}/$file");
+                $this->entityManager->persist(new AnimalPhoto($entity, $photoName));
+            }
+        }
     }
 
     // Rejected by some animals (cat at home, no garden), accepted by others

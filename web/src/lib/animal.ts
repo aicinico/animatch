@@ -45,6 +45,24 @@ export type Animal = {
   photos: AnimalPhoto[];
 };
 
+// What GET /api/me/discovery returns: only what an adopter may see
+export type DiscoveredAnimal = Pick<
+  Animal,
+  | 'id'
+  | 'name'
+  | 'species'
+  | 'sex'
+  | 'birthDate'
+  | 'birthDateApproximate'
+  | 'breed'
+  | 'description'
+  | 'photos'
+> & {
+  shelterName: string;
+  city: string;
+  distance: number; // in kilometres
+};
+
 // 'unknown' = the shelter could not test
 type Answer = 'yes' | 'no' | 'unknown';
 
@@ -82,6 +100,7 @@ export type AnimalFormValues = {
 };
 
 export const SPECIES_LABELS = { CAT: 'Chat', DOG: 'Chien' };
+export const SEX_LABELS = { MALE: 'Mâle', FEMALE: 'Femelle' };
 export const STATUS_LABELS = {
   AVAILABLE: 'Disponible',
   RESERVED: 'Réservé',

@@ -39,6 +39,7 @@ class AnimalRepository extends ServiceEntityRepository
             ->where('animal.status = :available')
             ->andWhere('shelter.status = :validated')
             ->andWhere('ST_DWithin(shelter.location, ST_GeographyFromText(:home), :radius) = true')
+            ->andWhere('SIZE(animal.photos) > 0') // a card needs a photo
             ->setParameter('available', AnimalStatus::Available)
             ->setParameter('validated', AdvertiserStatus::Validated)
             // Longitude first, as in Advertiser::setLocation()

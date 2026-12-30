@@ -22,6 +22,7 @@
 **/Dockerfile
 **/Thumbs.db
 .github/
+demo/
 docs/
 public/bundles/
 tests/

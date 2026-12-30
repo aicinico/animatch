@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 import AnimalPage from '@/pages/AnimalPage';
+import DiscoveryPage from '@/pages/DiscoveryPage';
 import ForgotPasswordPage from '@/pages/ForgotPasswordPage';
 import HomePage from '@/pages/HomePage';
 import LoginPage from '@/pages/LoginPage';
@@ -16,6 +17,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/inscription" element={<RegisterPage />} />
       <Route path="/connexion" element={<LoginPage />} />
+      <Route path="/decouvrir" element={<DiscoveryPage />} />
       <Route path="/mon-profil" element={<MyProfilePage />} />
       <Route path="/mon-refuge" element={<MyShelterPage />} />
       <Route path="/mes-animaux" element={<MyAnimalsPage />} />
